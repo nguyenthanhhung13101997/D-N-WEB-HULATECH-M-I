@@ -136,6 +136,55 @@ export function searchArticles(articles: Article[], query: string): Article[] {
   });
 }
 
+export interface PaginationResult<T> {
+  items: T[];
+  currentPage: number;
+  totalPages: number;
+  totalItems: number;
+  startIndex: number;
+  endIndex: number;
+  hasPrev: boolean;
+  hasNext: boolean;
+}
+
+export function paginateItems<T>(
+  items: T[],
+  requestedPage: number,
+  pageSize: number
+): PaginationResult<T> {
+  const safePageSize = Math.max(1, Math.floor(pageSize));
+  const totalItems = items.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / safePageSize));
+  const currentPage = Math.min(Math.max(1, Math.floor(requestedPage) || 1), totalPages);
+
+  if (totalItems === 0) {
+    return {
+      items: [],
+      currentPage: 1,
+      totalPages: 1,
+      totalItems: 0,
+      startIndex: 0,
+      endIndex: 0,
+      hasPrev: false,
+      hasNext: false,
+    };
+  }
+
+  const zeroStart = (currentPage - 1) * safePageSize;
+  const pageItems = items.slice(zeroStart, zeroStart + safePageSize);
+
+  return {
+    items: pageItems,
+    currentPage,
+    totalPages,
+    totalItems,
+    startIndex: zeroStart + 1,
+    endIndex: zeroStart + pageItems.length,
+    hasPrev: currentPage > 1,
+    hasNext: currentPage < totalPages,
+  };
+}
+
 // === CRO VOLUME TIER & VOUCHER ENGINE ===
 
 export const VOLUME_TIERS: VolumeTier[] = [

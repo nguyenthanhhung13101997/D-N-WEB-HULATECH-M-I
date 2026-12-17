@@ -156,7 +156,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate({ type: 'home' })}
-          className="hover:text-[#D7150E] cursor-pointer"
+          className="hover:text-[#DC0A0A] cursor-pointer"
         >
           Trang chủ
         </button>
@@ -166,7 +166,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate({ type: 'catalog', categoryId: category.id })}
-              className="hover:text-[#D7150E] cursor-pointer"
+              className="hover:text-[#DC0A0A] cursor-pointer"
             >
               {category.name}
             </button>
@@ -181,9 +181,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] gap-7 items-start">
           {/* Left Column: Sticky Gallery + Company Profile/Quote CTAs + Policies */}
           <div className="space-y-4">
-            <div className="relative aspect-[4/3] bg-white border border-slate-200 rounded-lg p-5 flex items-center justify-center overflow-hidden">
+            <div className="relative aspect-square bg-white border border-slate-200 rounded-lg p-5 flex items-center justify-center overflow-hidden">
               {discountPct && (
-                <span className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#D7150E] text-white text-xs font-bold rounded-sm tabular-nums">
+                <span className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#DC0A0A] text-white text-xs font-bold rounded-sm tabular-nums">
                   GIẢM {discountPct}%
                 </span>
               )}
@@ -210,9 +210,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     type="button"
                     onClick={() => setSelectedImgIdx(idx)}
                     aria-label={`Xem ảnh ${idx + 1}`}
-                    className={`w-18 h-14 p-1.5 rounded-md border bg-white shrink-0 cursor-pointer transition-colors ${
+                    className={`w-16 h-16 aspect-square p-1.5 rounded-md border bg-white shrink-0 flex items-center justify-center overflow-hidden cursor-pointer transition-colors ${
                       idx === selectedImgIdx
-                        ? 'border-[#D7150E] ring-1 ring-[#D7150E]'
+                        ? 'border-[#DC0A0A] ring-1 ring-[#DC0A0A]'
                         : 'border-slate-200 hover:border-slate-400'
                     }`}
                   >
@@ -227,15 +227,15 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenCompanyProfile}
-                className="py-2.5 px-3 rounded-lg border border-slate-300 hover:border-[#D7150E] hover:text-[#D7150E] text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="py-2.5 px-3 rounded-lg border border-slate-300 hover:border-[#DC0A0A] hover:text-[#DC0A0A] text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                <Download className="w-4 h-4 text-[#D7150E]" />
+                <Download className="w-4 h-4 text-[#DC0A0A]" />
                 <span>Hồ sơ năng lực</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenQuote(`${product.name} (Mã: ${product.sku})`)}
-                className="py-2.5 px-3 rounded-lg border border-[#D7150E] bg-[#FEF2F2] hover:bg-[#D7150E] text-[#D7150E] hover:text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="py-2.5 px-3 rounded-lg border border-[#DC0A0A] bg-[#FFF1F1] hover:bg-[#DC0A0A] text-[#DC0A0A] hover:text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>Yêu cầu báo giá</span>
@@ -246,7 +246,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             <div className="border border-slate-200 rounded-lg p-4 bg-slate-50/70 space-y-3">
               <div className="flex items-center justify-between text-xs font-bold text-slate-900">
                 <span>Cẩm nang mua hàng</span>
-                <div className="flex items-center gap-3 text-[#D7150E]">
+                <div className="flex items-center gap-3 text-[#DC0A0A]">
                   <button
                     type="button"
                     onClick={() => onNavigate({ type: 'payment' })}
@@ -269,17 +269,43 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   Chính sách khi mua hàng tại Hulatech Thịnh Phát
                 </div>
                 <p className="flex items-start gap-2">
-                  <Truck className="w-4 h-4 text-[#D7150E] shrink-0 mt-0.5" />
+                  <Truck className="w-4 h-4 text-[#DC0A0A] shrink-0 mt-0.5" />
                   <span>Giao nhanh toàn quốc 1–3 ngày, hỏa tốc 2–3h nội thành Hà Nội.</span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#D7150E] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#DC0A0A] shrink-0 mt-0.5" />
                   <span>Bảo hành chính hãng theo tiêu chuẩn nhà sản xuất, đầy đủ CO/CQ.</span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#D7150E] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#DC0A0A] shrink-0 mt-0.5" />
                   <span>Hỗ trợ đổi trả linh hoạt trong 7 ngày nếu phát sinh lỗi kỹ thuật.</span>
                 </p>
+              </div>
+            </div>
+
+            {/* Quà tặng & Cam kết (Moved to left column to balance column height) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 text-xs">
+              <div className="border border-slate-200 rounded-lg p-3.5 bg-white">
+                <div className="font-extrabold text-[#DC0A0A] flex items-center gap-1.5 mb-2">
+                  <Gift className="w-4 h-4" />
+                  QUÀ TẶNG VÀ ƯU ĐÃI
+                </div>
+                <ol className="space-y-1.5 text-slate-700 list-decimal list-inside">
+                  <li>Chiết khấu dự án lên tới 15% cho đơn số lượng lớn.</li>
+                  <li>Tư vấn sơ đồ mạng – quang &amp; cấu hình kỹ thuật miễn phí.</li>
+                  <li>Hỗ trợ giao nhanh tận chân công trình toàn quốc.</li>
+                </ol>
+              </div>
+              <div className="border border-slate-200 rounded-lg p-3.5 bg-white">
+                <div className="font-extrabold text-slate-900 flex items-center gap-1.5 mb-2">
+                  <ShieldCheck className="w-4 h-4 text-[#DC0A0A]" />
+                  CAM KẾT TỪ HULATECH
+                </div>
+                <ul className="space-y-1.5 text-slate-700">
+                  <li>✓ 100% hàng chính hãng, nguyên seal nhà sản xuất.</li>
+                  <li>✓ Đầy đủ giấy tờ CO/CQ phục vụ nghiệm thu dự án.</li>
+                  <li>✓ Xuất hóa đơn VAT điện tử đầy đủ cho mọi đơn hàng.</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -295,7 +321,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 onClick={() => copyText('title', product.name)}
                 aria-label="Sao chép tên sản phẩm"
                 title="Sao chép tên sản phẩm"
-                className="p-2 rounded-md border border-slate-200 text-slate-500 hover:text-[#D7150E] hover:border-[#D7150E] shrink-0 cursor-pointer"
+                className="p-2 rounded-md border border-slate-200 text-slate-500 hover:text-[#DC0A0A] hover:border-[#DC0A0A] shrink-0 cursor-pointer"
               >
                 {copiedField === 'title' ? (
                   <Check className="w-4 h-4 text-emerald-600" />
@@ -313,7 +339,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate({ type: 'catalog', categoryId: category.id })}
-                    className="font-semibold text-slate-800 hover:text-[#D7150E] cursor-pointer"
+                    className="font-semibold text-slate-800 hover:text-[#DC0A0A] cursor-pointer"
                   >
                     {category.name}
                   </button>
@@ -325,7 +351,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate({ type: 'catalog', brand: product.brand })}
-                  className="font-semibold text-slate-800 hover:text-[#D7150E] cursor-pointer"
+                  className="font-semibold text-slate-800 hover:text-[#DC0A0A] cursor-pointer"
                 >
                   {product.brand}
                 </button>
@@ -338,7 +364,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   type="button"
                   onClick={() => copyText('sku', product.sku)}
                   aria-label="Sao chép mã sản phẩm"
-                  className="text-slate-400 hover:text-[#D7150E] cursor-pointer"
+                  className="text-slate-400 hover:text-[#DC0A0A] cursor-pointer"
                 >
                   {copiedField === 'sku' ? (
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -351,7 +377,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
             {/* Rating + Sold + Availability */}
             <div className="mt-2.5 flex flex-wrap items-center gap-4 text-xs pb-4 border-b border-slate-200">
-              <a href="#pdp-reviews" className="inline-flex items-center gap-1.5 text-slate-700 hover:text-[#D7150E]">
+              <a href="#pdp-reviews" className="inline-flex items-center gap-1.5 text-slate-700 hover:text-[#DC0A0A]">
                 <span className="flex items-center text-amber-400">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <Star
@@ -372,51 +398,35 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 {product.inStock ? 'Sẵn hàng' : 'Đặt hàng 2-3 ngày'}
               </span>
-              <span className="inline-flex items-center gap-1 font-semibold text-[#D7150E]">
+              <span className="inline-flex items-center gap-1 font-semibold text-[#DC0A0A]">
                 <Truck className="w-3.5 h-3.5" />
                 Giao hàng: {product.shippingLabel}
               </span>
             </div>
 
             {/* Contiguous Purchase Module with B2B Volume Tier Pricing */}
-            <div className="mt-4 p-4 sm:p-5 rounded-xl bg-[#FEF2F2]/75 border border-[#D7150E]/20">
+            <div className="mt-4 p-4 sm:p-5 rounded-xl bg-[#FFF1F1]/75 border border-[#DC0A0A]/20">
               {(() => {
                 const { currentTier } = getVolumeTierDiscount(quantity);
-                const discountedUnit =
-                  product.price !== null
-                    ? Math.round(product.price * (1 - currentTier.discountPercent / 100))
-                    : null;
-                const bulkSavings =
-                  product.price !== null && discountedUnit !== null
-                    ? (product.price - discountedUnit) * quantity
-                    : 0;
                 return (
                   <>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div>
-                        <div className="text-xs font-medium text-slate-500">
-                          {currentTier.discountPercent > 0
-                            ? `Giá ưu đãi bậc ${currentTier.label} (giảm thêm ${currentTier.discountPercent}%):`
-                            : 'Giá tham khảo:'}
-                        </div>
+                        <div className="text-xs font-medium text-slate-500">Giá tham khảo:</div>
                         <div className="flex flex-wrap items-baseline gap-2.5 mt-0.5">
-                          <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#D7150E] tabular-nums">
-                            {formatVnd(discountedUnit)}
+                          <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#DC0A0A] tabular-nums">
+                            {formatVnd(product.price)}
                           </span>
-                          {product.price !== null && currentTier.discountPercent > 0 ? (
-                            <span className="text-sm text-slate-400 line-through tabular-nums">
-                              {formatVnd(product.price)}
-                            </span>
-                          ) : product.originalPrice && product.price !== null ? (
+                          {product.originalPrice && product.price !== null && (
                             <span className="text-sm text-slate-400 line-through tabular-nums">
                               {formatVnd(product.originalPrice)}
                             </span>
-                          ) : null}
+                          )}
                           <span className="text-xs text-slate-500">(Chưa bao gồm VAT)</span>
                         </div>
-                        {bulkSavings > 0 && (
-                          <div className="mt-1 text-xs font-bold text-emerald-700 tabular-nums">
-                            ✓ Tiết kiệm thêm {formatVnd(bulkSavings)} với đơn {quantity} sản phẩm
+                        {product.price !== null && currentTier.discountPercent > 0 && (
+                          <div className="mt-1 text-xs font-bold text-emerald-700">
+                            ✓ Áp dụng ưu đãi bậc {currentTier.label}: giảm thêm {currentTier.discountPercent}% khi đặt {quantity} sản phẩm
                           </div>
                         )}
                       </div>
@@ -425,8 +435,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                         onClick={() => onToggleCompare(product.id)}
                         className={`px-3 py-1.5 rounded-md border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                           isCompared
-                            ? 'bg-[#D7150E] text-white border-[#D7150E]'
-                            : 'bg-white text-slate-700 border-slate-300 hover:border-[#D7150E] hover:text-[#D7150E]'
+                            ? 'bg-[#DC0A0A] text-white border-[#DC0A0A]'
+                            : 'bg-white text-slate-700 border-slate-300 hover:border-[#DC0A0A] hover:text-[#DC0A0A]'
                         }`}
                       >
                         {isCompared ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
@@ -434,38 +444,35 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       </button>
                     </div>
 
-                    {/* Clickable B2B Bulk Volume Tier Selector */}
+                    {/* Clickable B2B Bulk Volume Tier Selector (Tablet & Desktop only) */}
                     {product.price !== null && (
-                      <div className="mt-3.5 pt-3.5 border-t border-[#D7150E]/15">
+                      <div className="hidden md:block mt-3.5 pt-3.5 border-t border-[#DC0A0A]/15">
                         <div className="text-xs font-bold text-slate-700 mb-2">
-                          Mua nhiều giảm sâu (chọn nhanh số lượng):
+                          Mua nhiều giảm giá lên tới 8%:
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                           {VOLUME_TIERS.map((tier) => {
                             const active = currentTier.minQty === tier.minQty;
-                            const tierUnitPrice = Math.round(
-                              product.price! * (1 - tier.discountPercent / 100)
-                            );
                             return (
                               <button
                                 key={tier.label}
                                 type="button"
                                 onClick={() => setQuantity(tier.minQty)}
                                 aria-label={`Chọn mức ${tier.label}${tier.discountPercent > 0 ? ` giảm ${tier.discountPercent}%` : ''}`}
-                                className={`p-2 rounded-lg border text-left transition-all cursor-pointer ${
+                                className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                                   active
-                                    ? 'bg-white border-[#D7150E] ring-1 ring-[#D7150E] shadow-xs'
-                                    : 'bg-white/70 border-slate-200 hover:border-[#D7150E]/60'
+                                    ? 'bg-white border-[#DC0A0A] ring-1 ring-[#DC0A0A] shadow-xs'
+                                    : 'bg-white/75 border-slate-200 hover:border-[#DC0A0A]/60'
                                 }`}
                               >
-                                <div className="flex items-center justify-between text-[11px] font-bold">
-                                  <span className="text-slate-900">{tier.label}</span>
+                                <div className="flex items-center justify-between gap-1 text-xs font-extrabold text-slate-900">
+                                  <span>{tier.label}</span>
                                   {tier.discountPercent > 0 && (
-                                    <span className="text-[#D7150E]">-{tier.discountPercent}%</span>
+                                    <span className="text-[#DC0A0A]">-{tier.discountPercent}%</span>
                                   )}
                                 </div>
-                                <div className="mt-0.5 text-xs font-extrabold text-slate-800 font-mono-tech tabular-nums">
-                                  {formatVnd(tierUnitPrice)}
+                                <div className="mt-1 text-[11px] font-semibold text-slate-600 leading-snug">
+                                  {tier.perk}
                                 </div>
                               </button>
                             );
@@ -512,14 +519,14 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onBuyNow(product.id, quantity)}
-                      className="flex-1 min-w-[160px] h-11 px-5 rounded-lg bg-[#D7150E] hover:bg-[#950C07] text-white text-sm font-bold transition-colors whitespace-nowrap cursor-pointer"
+                      className="flex-1 min-w-[160px] h-11 px-5 rounded-lg bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-sm font-bold transition-colors whitespace-nowrap cursor-pointer"
                     >
                       Đặt Mua ngay
                     </button>
                     <button
                       type="button"
                       onClick={() => onAddToCart(product.id, quantity)}
-                      className="flex-1 min-w-[170px] h-11 px-5 rounded-lg bg-white border-2 border-[#D7150E] text-[#D7150E] hover:bg-[#FEF2F2] text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+                      className="flex-1 min-w-[170px] h-11 px-5 rounded-lg bg-white border-2 border-[#DC0A0A] text-[#DC0A0A] hover:bg-[#FFF1F1] text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
                     >
                       <ShoppingCart className="w-4 h-4" />
                       <span>Thêm vào giỏ hàng</span>
@@ -530,14 +537,14 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenQuote(`${product.name} (SL: ${quantity})`)}
-                      className="flex-1 min-w-[190px] h-11 px-5 rounded-lg bg-[#D7150E] hover:bg-[#950C07] text-white text-sm font-bold transition-colors whitespace-nowrap cursor-pointer"
+                      className="flex-1 min-w-[190px] h-11 px-5 rounded-lg bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-sm font-bold transition-colors whitespace-nowrap cursor-pointer"
                     >
                       Nhận báo giá dự án ngay
                     </button>
                     <button
                       type="button"
                       onClick={() => onAddToCart(product.id, quantity)}
-                      className="h-11 px-4 rounded-lg bg-white border border-slate-300 hover:border-[#D7150E] text-slate-800 hover:text-[#D7150E] text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+                      className="h-11 px-4 rounded-lg bg-white border border-slate-300 hover:border-[#DC0A0A] text-slate-800 hover:text-[#DC0A0A] text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
                     >
                       <ShoppingCart className="w-4 h-4" />
                       <span>Thêm vào danh sách báo giá</span>
@@ -553,7 +560,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[13px] text-slate-700">
                 {product.highlights.map((h) => (
                   <li key={h.label} className="flex items-start gap-1.5">
-                    <span className="text-[#D7150E] font-bold">•</span>
+                    <span className="text-[#DC0A0A] font-bold">•</span>
                     <span>
                       <strong className="text-slate-900">{h.label}:</strong> {h.value}
                     </span>
@@ -570,10 +577,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     key={ds.title}
                     type="button"
                     onClick={() => setPreviewDatasheet(ds)}
-                    className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border border-slate-200 hover:border-[#D7150E] hover:bg-[#FEF2F2]/40 transition-colors text-left cursor-pointer"
+                    className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg border border-slate-200 hover:border-[#DC0A0A] hover:bg-[#FFF1F1]/40 transition-colors text-left cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <FileText className="w-5 h-5 text-[#D7150E] shrink-0" />
+                      <FileText className="w-5 h-5 text-[#DC0A0A] shrink-0" />
                       <div className="min-w-0">
                         <div className="text-xs font-bold text-slate-800 truncate">{ds.title}</div>
                         <div className="text-[11px] text-slate-500">
@@ -581,7 +588,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                         </div>
                       </div>
                     </div>
-                    <span className="text-xs font-bold text-[#D7150E] inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                    <span className="text-xs font-bold text-[#DC0A0A] inline-flex items-center gap-1 whitespace-nowrap shrink-0">
                       <Download className="w-3.5 h-3.5" />
                       Xem / Tải
                     </span>
@@ -590,83 +597,74 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </div>
             )}
 
-            {/* Tư vấn & báo giá (Signature VTX Consultant Directory) */}
-            <div className="mt-5 border border-slate-200 rounded-lg overflow-hidden">
-              <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                <h2 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
-                  Tư vấn &amp; báo giá trực tiếp
-                </h2>
-                <span className="text-[11px] text-slate-500">Phản hồi trong 5 phút</span>
+            {/* Tư vấn & báo giá trực tiếp (Prominent Hulatech Contact Block) */}
+            <div className="mt-6 border-2 border-[#DC0A0A]/25 rounded-xl overflow-hidden bg-white shadow-md">
+              <div className="px-3.5 py-3 sm:px-5 sm:py-3.5 bg-[#0B0C0E] border-t-[3px] border-t-[#DC0A0A] text-white flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-7 h-7 rounded-lg hlt-brand-gradient flex items-center justify-center shrink-0">
+                    <Phone className="w-3.5 h-3.5 text-white" />
+                  </span>
+                  <h2 className="text-[13px] sm:text-[15px] font-extrabold uppercase tracking-wide text-white leading-snug">
+                    Tư vấn &amp; báo giá trực tiếp
+                  </h2>
+                </div>
+                <span className="text-[11px] sm:text-xs font-semibold text-zinc-200 bg-white/10 px-2.5 py-1 rounded-md whitespace-nowrap">
+                  Phản hồi trong 5 phút
+                </span>
               </div>
               <div className="divide-y divide-slate-100">
                 {CONSULTANTS.map((c) => (
                   <div
                     key={c.id}
-                    className="px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-slate-50"
+                    className="px-3 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3 bg-gradient-to-r from-white to-[#FFF9F9]/70 hover:to-[#FFF1F1]/70 transition-colors"
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-bold text-slate-900">{c.name}</span>
-                      <span className="text-slate-400">·</span>
-                      <span className="text-slate-500 truncate">{c.role}</span>
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                      <span
+                        aria-hidden="true"
+                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0B0C0E] text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 ring-2 ring-[#DC0A0A]/25"
+                      >
+                        {c.name.split(' ').pop()?.charAt(0) || 'H'}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-[15px] sm:text-base font-extrabold text-[#0B0C0E] leading-tight">
+                          {c.name}
+                        </div>
+                        <div className="text-xs text-slate-600 mt-0.5 truncate">{c.role}</div>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="w-full sm:w-auto min-w-0 flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2">
                       <a
                         href={`tel:${c.zalo}`}
-                        className="font-mono-tech font-bold text-[#D7150E] hover:underline inline-flex items-center gap-1"
+                        className="flex-1 min-w-0 sm:flex-initial px-2.5 sm:px-3.5 py-2 rounded-lg bg-[#FFF1F1] hover:bg-[#DC0A0A] text-[#DC0A0A] hover:text-white border border-[#DC0A0A]/25 font-mono-tech text-[13px] sm:text-[15px] tracking-tight sm:tracking-normal font-extrabold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
                       >
-                        <Phone className="w-3 h-3" />
-                        {c.phone}
+                        <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                        <span>{c.phone}</span>
                       </a>
                       <button
                         type="button"
                         onClick={() => copyText(c.id, c.zalo)}
                         aria-label={`Sao chép số của ${c.name}`}
-                        className="p-1 text-slate-400 hover:text-[#D7150E] cursor-pointer"
+                        title="Sao chép số điện thoại"
+                        className="p-2 sm:p-2.5 rounded-lg border border-slate-200 bg-white hover:border-[#DC0A0A] text-slate-500 hover:text-[#DC0A0A] transition-colors cursor-pointer shrink-0"
                       >
                         {copiedField === c.id ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <Check className="w-4 h-4 text-emerald-600" />
                         ) : (
-                          <Copy className="w-3.5 h-3.5" />
+                          <Copy className="w-4 h-4" />
                         )}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenQuote(`Tư vấn qua ${c.name} về ${product.name}`)
-                        }
-                        className="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer"
+                      <a
+                        href={`https://zalo.me/${c.zalo}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Nhắn Zalo ${c.name} (${c.phone})`}
+                        className="px-3 sm:px-4 py-2 rounded-lg bg-[#0068FF] hover:bg-[#0055D4] text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-1 shadow-sm shadow-blue-600/25 transition-colors whitespace-nowrap cursor-pointer shrink-0"
                       >
-                        Zalo
-                      </button>
+                        Chat Zalo
+                      </a>
                     </div>
                   </div>
                 ))}
-              </div>
-            </div>
-
-            {/* Quà tặng & Cam kết (Exact VTX 2-box trust block) */}
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="border border-slate-200 rounded-lg p-3.5">
-                <div className="font-extrabold text-[#D7150E] flex items-center gap-1.5 mb-2">
-                  <Gift className="w-4 h-4" />
-                  QUÀ TẶNG VÀ ƯU ĐÃI
-                </div>
-                <ol className="space-y-1.5 text-slate-700 list-decimal list-inside">
-                  <li>Chiết khấu dự án lên tới 15% cho đơn số lượng lớn.</li>
-                  <li>Tư vấn sơ đồ mạng – quang &amp; cấu hình kỹ thuật miễn phí.</li>
-                  <li>Hỗ trợ giao nhanh tận chân công trình toàn quốc.</li>
-                </ol>
-              </div>
-              <div className="border border-slate-200 rounded-lg p-3.5">
-                <div className="font-extrabold text-slate-900 flex items-center gap-1.5 mb-2">
-                  <ShieldCheck className="w-4 h-4 text-[#D7150E]" />
-                  CAM KẾT TỪ HULATECH
-                </div>
-                <ul className="space-y-1.5 text-slate-700">
-                  <li>✓ 100% hàng chính hãng, nguyên seal nhà sản xuất.</li>
-                  <li>✓ Đầy đủ giấy tờ CO/CQ phục vụ nghiệm thu dự án.</li>
-                  <li>✓ Xuất hóa đơn VAT điện tử đầy đủ cho mọi đơn hàng.</li>
-                </ul>
               </div>
             </div>
           </div>
@@ -677,13 +675,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       {accessories.length > 0 && (
         <section className="mt-6 bg-white border border-slate-200 rounded-lg p-5">
           <h2 className="text-base font-extrabold text-slate-900 mb-3.5">
-            Phụ kiện thường mua cùng <span className="text-[#D7150E]">{product.name}</span>
+            Phụ kiện thường mua cùng <span className="text-[#DC0A0A]">{product.name}</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {accessories.map((acc) => (
               <div
                 key={acc.id}
-                className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:border-[#D7150E]/60 transition-colors"
+                className="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:border-[#DC0A0A]/60 transition-colors"
               >
                 <button
                   type="button"
@@ -696,18 +694,18 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate({ type: 'product', productId: acc.id })}
-                    className="text-xs font-semibold text-slate-800 hover:text-[#D7150E] line-clamp-2 text-left cursor-pointer"
+                    className="text-xs font-semibold text-slate-800 hover:text-[#DC0A0A] line-clamp-2 text-left cursor-pointer"
                   >
                     {acc.name}
                   </button>
                   <div className="mt-1 flex items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-[#D7150E] tabular-nums">
+                    <span className="text-xs font-extrabold text-[#DC0A0A] tabular-nums">
                       {formatVnd(acc.price)}
                     </span>
                     <button
                       type="button"
                       onClick={() => onAddToCart(acc.id, 1)}
-                      className="text-[11px] font-bold text-slate-700 hover:text-[#D7150E] underline cursor-pointer"
+                      className="text-[11px] font-bold text-slate-700 hover:text-[#DC0A0A] underline cursor-pointer"
                     >
                       + Mua kèm
                     </button>
@@ -770,12 +768,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                         type="button"
                         onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                         aria-expanded={isOpen}
-                        className="w-full flex items-center justify-between gap-3 text-left text-sm font-bold text-slate-800 hover:text-[#D7150E] cursor-pointer"
+                        className="w-full flex items-center justify-between gap-3 text-left text-sm font-bold text-slate-800 hover:text-[#DC0A0A] cursor-pointer"
                       >
                         <span>{faq.question}</span>
                         <ChevronDown
                           className={`w-4 h-4 shrink-0 transition-transform ${
-                            isOpen ? 'rotate-180 text-[#D7150E]' : 'text-slate-400'
+                            isOpen ? 'rotate-180 text-[#DC0A0A]' : 'text-slate-400'
                           }`}
                         />
                       </button>
@@ -799,7 +797,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   Đánh giá &amp; bình luận ({allReviews.length})
                 </h2>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-2xl font-extrabold text-[#D7150E] tabular-nums">
+                  <span className="text-2xl font-extrabold text-[#DC0A0A] tabular-nums">
                     {avgRating.toFixed(1)}/5
                   </span>
                   <span className="flex items-center text-amber-400">
@@ -817,7 +815,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 {allReviews.map((rev) => (
                   <div key={rev.id} className="pb-4 border-b border-slate-100 last:border-b-0">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#FEF2F2] text-[#D7150E] font-bold text-xs flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-[#FFF1F1] text-[#DC0A0A] font-bold text-xs flex items-center justify-center shrink-0">
                         {rev.author.charAt(0).toUpperCase()}
                       </div>
                       <div>
@@ -849,7 +847,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     </p>
                     {rev.reply && (
                       <div className="mt-2.5 ml-10 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
-                        <div className="font-bold text-[#D7150E]">{rev.reply.author}</div>
+                        <div className="font-bold text-[#DC0A0A]">{rev.reply.author}</div>
                         <p className="text-slate-700 mt-1">{rev.reply.text}</p>
                       </div>
                     )}
@@ -866,7 +864,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             <form onSubmit={handleReviewSubmit} noValidate className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                  <MessageSquare className="w-4 h-4 text-[#D7150E]" />
+                  <MessageSquare className="w-4 h-4 text-[#DC0A0A]" />
                   Gửi đánh giá hoặc câu hỏi của bạn
                 </h3>
                 <div className="flex items-center gap-1" role="group" aria-label="Chọn số sao">
@@ -901,10 +899,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="Chia sẻ đánh giá hoặc đặt câu hỏi về sản phẩm..."
-                  className="w-full px-3 py-2 rounded-md border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#D7150E]"
+                  className="w-full px-3 py-2 rounded-md border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#DC0A0A]"
                 />
                 {reviewErrors.comment && (
-                  <p className="text-xs text-[#D7150E] mt-1">{reviewErrors.comment}</p>
+                  <p className="text-xs text-[#DC0A0A] mt-1">{reviewErrors.comment}</p>
                 )}
               </div>
 
@@ -919,10 +917,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     value={reviewAuthor}
                     onChange={(e) => setReviewAuthor(e.target.value)}
                     placeholder="Họ và tên *"
-                    className="w-full px-3 py-2 rounded-md border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#D7150E]"
+                    className="w-full px-3 py-2 rounded-md border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#DC0A0A]"
                   />
                   {reviewErrors.author && (
-                    <p className="text-xs text-[#D7150E] mt-1">{reviewErrors.author}</p>
+                    <p className="text-xs text-[#DC0A0A] mt-1">{reviewErrors.author}</p>
                   )}
                 </div>
                 <div>
@@ -935,10 +933,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     value={reviewEmail}
                     onChange={(e) => setReviewEmail(e.target.value)}
                     placeholder="Email *"
-                    className="w-full px-3 py-2 rounded-md border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#D7150E]"
+                    className="w-full px-3 py-2 rounded-md border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#DC0A0A]"
                   />
                   {reviewErrors.email && (
-                    <p className="text-xs text-[#D7150E] mt-1">{reviewErrors.email}</p>
+                    <p className="text-xs text-[#DC0A0A] mt-1">{reviewErrors.email}</p>
                   )}
                 </div>
               </div>
@@ -955,7 +953,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 )}
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-md bg-[#D7150E] hover:bg-[#950C07] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-5 py-2 rounded-md bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Gửi đánh giá</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -979,15 +977,15 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   onClick={() => onNavigate({ type: 'product', productId: rp.id })}
                   className="w-full flex items-center gap-3 text-left group cursor-pointer"
                 >
-                  <div className="w-16 h-14 bg-white border border-slate-100 rounded p-1 shrink-0">
+                  <div className="w-16 h-16 aspect-square bg-white border border-slate-100 rounded p-1 shrink-0 flex items-center justify-center overflow-hidden">
                     <ProductVisual variant={rp.visual} alt={rp.name} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-semibold text-slate-800 group-hover:text-[#D7150E] line-clamp-2">
+                    <div className="text-xs font-semibold text-slate-800 group-hover:text-[#DC0A0A] line-clamp-2">
                       {rp.name}
                     </div>
                     <div className="mt-1 flex items-center gap-2 text-[11px]">
-                      <span className="font-bold text-[#D7150E] tabular-nums">
+                      <span className="font-bold text-[#DC0A0A] tabular-nums">
                         {formatVnd(rp.price)}
                       </span>
                       <span className="text-slate-400">·</span>
@@ -1001,7 +999,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
           <div className="bg-white border border-slate-200 rounded-lg p-4">
             <h2 className="text-sm font-extrabold text-slate-900 pb-2.5 mb-3 border-b border-slate-100 flex items-center gap-1.5">
-              <BookOpen className="w-4 h-4 text-[#D7150E]" />
+              <BookOpen className="w-4 h-4 text-[#DC0A0A]" />
               Kiến thức sản phẩm
             </h2>
             <div className="space-y-3">
@@ -1012,7 +1010,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   onClick={() => onNavigate({ type: 'news', articleId: art.id })}
                   className="w-full text-left group cursor-pointer block pb-2.5 border-b border-slate-100 last:border-b-0 last:pb-0"
                 >
-                  <div className="text-xs font-semibold text-slate-800 group-hover:text-[#D7150E] line-clamp-2">
+                  <div className="text-xs font-semibold text-slate-800 group-hover:text-[#DC0A0A] line-clamp-2">
                     {art.title}
                   </div>
                   <div className="text-[11px] text-slate-400 mt-0.5">
@@ -1036,7 +1034,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
               <div className="flex items-center gap-2.5">
-                <FileText className="w-5 h-5 text-[#D7150E] shrink-0" />
+                <FileText className="w-5 h-5 text-[#DC0A0A] shrink-0" />
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900">{previewDatasheet.title}</h3>
                   <div className="text-xs text-slate-500">
@@ -1087,7 +1085,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   URL.revokeObjectURL(url);
                   setPreviewDatasheet(null);
                 }}
-                className="px-4 py-2 rounded-md bg-[#D7150E] hover:bg-[#950C07] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-md bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 Tải bản thông số
@@ -1114,7 +1112,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               type="button"
               onClick={() => setLightboxOpen(false)}
               aria-label="Đóng ảnh phóng to"
-              className="absolute top-3 right-3 p-2 rounded-full bg-slate-100 hover:bg-[#D7150E] hover:text-white text-slate-700 cursor-pointer"
+              className="absolute top-3 right-3 p-2 rounded-full bg-slate-100 hover:bg-[#DC0A0A] hover:text-white text-slate-700 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

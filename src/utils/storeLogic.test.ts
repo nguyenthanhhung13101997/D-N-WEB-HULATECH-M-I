@@ -9,6 +9,7 @@ import {
   formatVnd,
   getVolumeTierDiscount,
   normalizeVietnameseText,
+  paginateItems,
   toggleCompareList,
   validateOrderForm,
   validateQuickLeadForm,
@@ -312,4 +313,37 @@ test('form validators reject invalid inputs and accept valid inputs', () => {
     }),
     {}
   );
+});
+
+test('paginateItems splits 28 items into 10-per-page mobile chunks (2 cols x 5 rows) and clamps bounds', () => {
+  const sample = Array.from({ length: 28 }, (_, i) => i + 1);
+
+  const p1 = paginateItems(sample, 1, 10);
+  assert.equal(p1.items.length, 10);
+  assert.equal(p1.startIndex, 1);
+  assert.equal(p1.endIndex, 10);
+  assert.equal(p1.totalPages, 3);
+  assert.equal(p1.hasPrev, false);
+  assert.equal(p1.hasNext, true);
+
+  const p2 = paginateItems(sample, 2, 10);
+  assert.deepEqual(p2.items, [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+  assert.equal(p2.startIndex, 11);
+  assert.equal(p2.endIndex, 20);
+  assert.equal(p2.hasPrev, true);
+  assert.equal(p2.hasNext, true);
+
+  const p3 = paginateItems(sample, 99, 10);
+  assert.equal(p3.currentPage, 3);
+  assert.equal(p3.items.length, 8);
+  assert.equal(p3.startIndex, 21);
+  assert.equal(p3.endIndex, 28);
+  assert.equal(p3.hasNext, false);
+
+  const empty = paginateItems([], 2, 10);
+  assert.equal(empty.items.length, 0);
+  assert.equal(empty.currentPage, 1);
+  assert.equal(empty.totalPages, 1);
+  assert.equal(empty.startIndex, 0);
+  assert.equal(empty.endIndex, 0);
 });

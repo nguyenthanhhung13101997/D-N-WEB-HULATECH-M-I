@@ -80,7 +80,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
       aria-label="Yêu cầu báo giá dự án"
     >
       <div className="bg-white rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-        <div className="px-6 py-4 bg-[#D7150E] text-white flex items-center justify-between sticky top-0">
+        <div className="px-6 py-4 bg-[#DC0A0A] text-white flex items-center justify-between sticky top-0">
           <div className="flex items-center gap-2">
             <FileSpreadsheet className="w-5 h-5" />
             <h2 className="text-base font-extrabold">Yêu cầu báo giá dự án &amp; đại lý</h2>
@@ -109,7 +109,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-2 px-6 py-2.5 rounded-lg bg-[#D7150E] hover:bg-[#950C07] text-white text-sm font-bold cursor-pointer"
+                className="mt-2 px-6 py-2.5 rounded-lg bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-sm font-bold cursor-pointer"
               >
                 Đóng cửa sổ
               </button>
@@ -131,9 +131,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     value={form.fullName}
                     onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
                     placeholder="Nguyễn Văn A"
-                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                   />
-                  {errors.fullName && <p className="text-xs text-[#D7150E] mt-1">{errors.fullName}</p>}
+                  {errors.fullName && <p className="text-xs text-[#DC0A0A] mt-1">{errors.fullName}</p>}
                 </div>
 
                 <div>
@@ -146,7 +146,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     value={form.company}
                     onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))}
                     placeholder="Công ty TNHH..."
-                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                   />
                 </div>
 
@@ -160,9 +160,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     value={form.phone}
                     onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                     placeholder="0973 464 486"
-                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                   />
-                  {errors.phone && <p className="text-xs text-[#D7150E] mt-1">{errors.phone}</p>}
+                  {errors.phone && <p className="text-xs text-[#DC0A0A] mt-1">{errors.phone}</p>}
                 </div>
 
                 <div>
@@ -175,9 +175,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                     placeholder="muahang@congty.vn"
-                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                   />
-                  {errors.email && <p className="text-xs text-[#D7150E] mt-1">{errors.email}</p>}
+                  {errors.email && <p className="text-xs text-[#DC0A0A] mt-1">{errors.email}</p>}
                 </div>
               </div>
 
@@ -191,10 +191,10 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   value={form.productSummary}
                   onChange={(e) => setForm((f) => ({ ...f, productSummary: e.target.value }))}
                   placeholder="VD: 15 cuộn cáp Cat6 CommScope 1427254-6, 02 Tủ rack 20U..."
-                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                 />
                 {errors.productSummary && (
-                  <p className="text-xs text-[#D7150E] mt-1">{errors.productSummary}</p>
+                  <p className="text-xs text-[#DC0A0A] mt-1">{errors.productSummary}</p>
                 )}
               </div>
 
@@ -209,7 +209,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     value={form.quantityNote}
                     onChange={(e) => setForm((f) => ({ ...f, quantityNote: e.target.value }))}
                     placeholder="VD: 20 cuộn / Trọn gói dự án"
-                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                   />
                 </div>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 pt-4 cursor-pointer">
@@ -217,7 +217,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     type="checkbox"
                     checked={form.needCoCq}
                     onChange={(e) => setForm((f) => ({ ...f, needCoCq: e.target.checked }))}
-                    className="w-4 h-4 accent-[#D7150E]"
+                    className="w-4 h-4 accent-[#DC0A0A]"
                   />
                   <span>Cần đầy đủ chứng chỉ CO/CQ &amp; VAT</span>
                 </label>
@@ -233,7 +233,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   value={form.notes}
                   onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
                   placeholder="Thông tin công trình hoặc yêu cầu kỹ thuật đặc biệt..."
-                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                 />
               </div>
 
@@ -247,7 +247,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-lg bg-[#D7150E] hover:bg-[#950C07] text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="px-6 py-2.5 rounded-lg bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   Gửi yêu cầu báo giá
                 </button>
@@ -313,7 +313,7 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
       <div className="bg-white rounded-xl max-w-xl w-full overflow-hidden shadow-2xl">
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Award className="w-5 h-5 text-[#D7150E]" />
+            <Award className="w-5 h-5 text-[#DC0A0A]" />
             <h2 className="text-base font-extrabold">Hồ sơ năng lực — Hulatech Thịnh Phát</h2>
           </div>
           <button
@@ -327,9 +327,9 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
         </div>
 
         <div className="p-6 space-y-4 text-sm text-slate-700">
-          <div className="p-4 rounded-lg bg-[#FEF2F2] border border-[#D7150E]/20 space-y-1.5 text-xs">
+          <div className="p-4 rounded-lg bg-[#FFF1F1] border border-[#DC0A0A]/20 space-y-1.5 text-xs">
             <div className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#D7150E]" />
+              <Building2 className="w-4 h-4 text-[#DC0A0A]" />
               {COMPANY_INFO.companyName}
             </div>
             <div>
@@ -345,21 +345,21 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
 
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-lg font-extrabold text-[#D7150E] tabular-nums">100%</div>
+              <div className="text-lg font-extrabold text-[#DC0A0A] tabular-nums">100%</div>
               <div className="text-[11px] text-slate-600 mt-0.5">Đủ CO/CQ &amp; VAT</div>
             </div>
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-lg font-extrabold text-[#D7150E] tabular-nums">14+</div>
+              <div className="text-lg font-extrabold text-[#DC0A0A] tabular-nums">14+</div>
               <div className="text-[11px] text-slate-600 mt-0.5">Hãng đối tác toàn cầu</div>
             </div>
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <div className="text-lg font-extrabold text-[#D7150E] tabular-nums">2–3h</div>
+              <div className="text-lg font-extrabold text-[#DC0A0A] tabular-nums">2–3h</div>
               <div className="text-[11px] text-slate-600 mt-0.5">Giao hỏa tốc Hà Nội</div>
             </div>
           </div>
 
           <div className="flex items-start gap-2 text-xs text-slate-600">
-            <ShieldCheck className="w-4 h-4 text-[#D7150E] shrink-0 mt-0.5" />
+            <ShieldCheck className="w-4 h-4 text-[#DC0A0A] shrink-0 mt-0.5" />
             <span>
               Đáp ứng trọn gói hồ sơ thầu dự án, cam kết tiến độ cung ứng vật tư hạ tầng mạng, cáp quang, tủ rack và thiết bị an ninh trên toàn quốc.
             </span>
@@ -369,7 +369,7 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
             <button
               type="button"
               onClick={handleDownloadProfile}
-              className="px-4 py-2 rounded-lg border border-slate-300 hover:border-[#D7150E] text-slate-800 hover:text-[#D7150E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-lg border border-slate-300 hover:border-[#DC0A0A] text-slate-800 hover:text-[#DC0A0A] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               Tải bản tóm tắt hồ sơ
@@ -380,7 +380,7 @@ export const CompanyProfileModal: React.FC<CompanyProfileModalProps> = ({
                 onClose();
                 onOpenQuote();
               }}
-              className="px-5 py-2 rounded-lg bg-[#D7150E] hover:bg-[#950C07] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-5 py-2 rounded-lg bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               Nhận báo giá dự án

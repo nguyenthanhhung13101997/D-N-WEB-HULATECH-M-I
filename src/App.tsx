@@ -26,7 +26,6 @@ import {
 } from './components/MediaAndInfoViews';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { ProductDetailView } from './components/ProductDetailView';
-import { ProjectBundleSection } from './components/ProjectBundleSection';
 import { QuickViewModal } from './components/QuickViewModal';
 import { CompanyProfileModal, QuoteModal } from './components/QuoteAndProfileModals';
 import { TabbedCatalogShowcase } from './components/TabbedCatalogShowcase';
@@ -197,23 +196,6 @@ export default function App() {
     }
   };
 
-  const handleAddBundleToCart = (bundleItems: CartItem[], bundleName: string) => {
-    setCart((prev) => {
-      const next = [...prev];
-      for (const bItem of bundleItems) {
-        const idx = next.findIndex((x) => x.productId === bItem.productId);
-        if (idx >= 0) {
-          next[idx] = { ...next[idx], quantity: next[idx].quantity + bItem.quantity };
-        } else {
-          next.push({ ...bItem });
-        }
-      }
-      return next;
-    });
-    showToast(`Đã thêm trọn bộ "${bundleName}" vào giỏ hàng`);
-    setCartDrawerOpen(true);
-  };
-
   const handleBuyNow = (productId: string, quantity = 1) => {
     handleAddToCart(productId, quantity);
     setCartDrawerOpen(false);
@@ -270,13 +252,6 @@ export default function App() {
     }));
   };
 
-  const scrollToBundle = () => {
-    const el = document.getElementById('bom-configurator');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   const productMap = useMemo(() => new Map(PRODUCTS.map((p) => [p.id, p])), []);
   const cartSummary = useMemo(
     () => calculateCartTotals(cart, productMap, false, 'standard'),
@@ -306,14 +281,14 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#FAFAFA] ${
+      className={`min-h-screen flex flex-col bg-[#F5F6F8] ${
         compareProducts.length > 0 ? 'pb-32 md:pb-16' : 'pb-16 md:pb-0'
       }`}
     >
       {/* Semantic Accessibility Skip-to-Content Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#D7150E] focus:text-white focus:text-xs focus:font-bold focus:shadow-xl"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#DC0A0A] focus:text-white focus:text-xs focus:font-bold focus:shadow-xl"
       >
         Chuyển nhanh tới nội dung chính
       </a>
@@ -335,12 +310,13 @@ export default function App() {
       <main id="main-content" className="flex-1">
         {view.type === 'home' && (
           <>
-            {/* 1. Modern Dark Obsidian Split Hero + Inline 15-Min Quote Engine */}
+            {/* 1. Enterprise Dark Architectural Split Hero */}
             <HeroSection
               onNavigate={navigateTo}
               onAddToCart={(id) => handleAddToCart(id, 1)}
-              onScrollToBundle={scrollToBundle}
-              onQuickLeadSubmit={handleSaveQuote}
+              onOpenQuote={(defaultProduct) =>
+                setQuoteModalState({ open: true, product: defaultProduct })
+              }
             />
 
             {/* 2. Quick-Access Architectural Category Strip (8-Col PC / Swipe Rail Mobile & Tablet) */}
@@ -354,15 +330,6 @@ export default function App() {
               onAddToCart={(id) => handleAddToCart(id, 1)}
               onRequestQuote={(name) => setQuoteModalState({ open: true, product: name })}
               onQuickView={(prod) => setQuickViewProduct(prod)}
-            />
-
-            {/* 4. Interactive B2B Project Bundle & BOM Configurator */}
-            <ProjectBundleSection
-              onAddBundleToCart={handleAddBundleToCart}
-              onRequestBundleQuote={(summary) =>
-                setQuoteModalState({ open: true, product: summary })
-              }
-              onSelectProduct={(id) => navigateTo({ type: 'product', productId: id })}
             />
 
             {/* 5. Attributable Enterprise Case Studies & Testimonials */}

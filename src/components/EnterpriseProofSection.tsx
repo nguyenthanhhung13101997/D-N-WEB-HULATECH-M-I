@@ -18,10 +18,10 @@ export const EnterpriseProofSection: React.FC<EnterpriseProofSectionProps> = ({
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
         <div className="max-w-2xl">
-          <div className="text-xs font-bold text-[#D7150E] mb-1">
+          <div className="text-xs font-extrabold uppercase tracking-wide text-[#DC0A0A] mb-1">
             Đối tác tin cậy của 1.800+ nhà thầu cơ điện &amp; doanh nghiệp
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight text-balance">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B0C0E] tracking-tight text-balance">
             Hiệu quả thực tế tại các công trình trọng điểm
           </h2>
         </div>
@@ -30,15 +30,15 @@ export const EnterpriseProofSection: React.FC<EnterpriseProofSectionProps> = ({
           <button
             type="button"
             onClick={onOpenCompanyProfile}
-            className="px-4 py-2.5 rounded-lg bg-white border border-zinc-300 hover:border-[#D7150E] hover:text-[#D7150E] text-xs font-bold text-zinc-800 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+            className="px-4 py-2.5 rounded-lg bg-white border border-[#0B0C0E]/20 hover:border-[#DC0A0A] hover:text-[#DC0A0A] hover:bg-[#FFF5F5] text-xs font-bold text-[#0B0C0E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
           >
-            <FileText className="w-3.5 h-3.5 text-[#D7150E]" />
+            <FileText className="w-3.5 h-3.5 text-[#DC0A0A]" />
             <span>Xem Hồ sơ năng lực</span>
           </button>
           <button
             type="button"
             onClick={onOpenQuote}
-            className="px-4 py-2.5 rounded-lg bg-[#D7150E] hover:bg-[#A80F0A] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+            className="px-4 py-2.5 rounded-lg hlt-brand-gradient text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all shadow-sm shadow-red-600/20 whitespace-nowrap cursor-pointer"
           >
             <span>Đăng ký giá đại lý</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -50,11 +50,11 @@ export const EnterpriseProofSection: React.FC<EnterpriseProofSectionProps> = ({
         {CUSTOMER_TESTIMONIALS.map((item) => (
           <article
             key={item.id}
-            className="w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start bg-white border border-zinc-200 rounded-2xl p-5 lg:p-6 flex flex-col justify-between gap-5 shadow-2xs"
+            className="w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start bg-white border border-[#E2E5EB] hover:border-[#DC0A0A]/35 rounded-2xl p-5 lg:p-6 flex flex-col justify-between gap-5 shadow-2xs transition-colors"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <Quote className="w-6 h-6 text-[#D7150E]/30 shrink-0" />
+                <Quote className="w-6 h-6 text-[#DC0A0A]/35 shrink-0" />
                 <span className="text-xs font-bold text-emerald-700 inline-flex items-center gap-1 text-right">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   {item.outcomeMetric}
@@ -64,12 +64,12 @@ export const EnterpriseProofSection: React.FC<EnterpriseProofSectionProps> = ({
             </div>
 
             <div className="pt-4 border-t border-zinc-100 space-y-1">
-              <div className="text-sm font-bold text-zinc-950">{item.authorName}</div>
+              <div className="text-sm font-bold text-[#0B0C0E]">{item.authorName}</div>
               <div className="text-xs text-zinc-600">
-                {item.role} · <strong className="text-zinc-800">{item.company}</strong>
+                {item.role} · <strong className="text-[#0B0C0E]">{item.company}</strong>
               </div>
               <div className="text-[11px] text-zinc-500 flex items-center gap-1.5 pt-0.5">
-                <Building2 className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                <Building2 className="w-3.5 h-3.5 text-[#DC0A0A]/70 shrink-0" />
                 <span>{item.projectScale}</span>
               </div>
             </div>

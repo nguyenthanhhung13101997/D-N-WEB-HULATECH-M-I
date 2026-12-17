@@ -32,11 +32,11 @@ export const CompareBarAndModal: React.FC<CompareBarAndModalProps> = ({
       {/* Sticky Bottom Compare Bar (Docks above MobileBottomNav on mobile) */}
       <div
         data-testid="compare-bar"
-        className="fixed bottom-14 md:bottom-0 left-0 right-0 z-30 bg-white border-t-2 border-[#D7150E] shadow-2xl"
+        className="fixed bottom-14 md:bottom-0 left-0 right-0 z-30 bg-white border-t-2 border-[#DC0A0A] shadow-2xl"
       >
         <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 overflow-x-auto no-scrollbar py-0.5">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#D7150E] shrink-0">
+            <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#DC0A0A] shrink-0">
               <ArrowLeftRight className="w-4 h-4" />
               <span>So sánh ({compareProducts.length}/4)</span>
             </div>
@@ -54,7 +54,7 @@ export const CompareBarAndModal: React.FC<CompareBarAndModalProps> = ({
                   type="button"
                   onClick={() => onRemoveProduct(p.id)}
                   aria-label={`Bỏ ${p.name} khỏi so sánh`}
-                  className="text-slate-400 hover:text-[#D7150E] cursor-pointer"
+                  className="text-slate-400 hover:text-[#DC0A0A] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -67,14 +67,14 @@ export const CompareBarAndModal: React.FC<CompareBarAndModalProps> = ({
               type="button"
               onClick={onOpenModal}
               disabled={compareProducts.length < 2}
-              className="px-4 py-2 rounded-md bg-[#D7150E] hover:bg-[#950C07] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold whitespace-nowrap transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-md bg-[#DC0A0A] hover:bg-[#8F0007] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs font-bold whitespace-nowrap transition-colors cursor-pointer"
             >
               So sánh ngay ({compareProducts.length})
             </button>
             <button
               type="button"
               onClick={onClearAll}
-              className="px-3 py-2 rounded-md border border-slate-300 hover:border-[#D7150E] hover:text-[#D7150E] text-slate-600 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+              className="px-3 py-2 rounded-md border border-slate-300 hover:border-[#DC0A0A] hover:text-[#DC0A0A] text-slate-600 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Xóa tất cả</span>
@@ -92,7 +92,7 @@ export const CompareBarAndModal: React.FC<CompareBarAndModalProps> = ({
           aria-label="So sánh thông số kỹ thuật sản phẩm"
         >
           <div className="bg-white rounded-xl max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="px-6 py-4 bg-[#D7150E] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-[#DC0A0A] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ArrowLeftRight className="w-5 h-5" />
                 <h2 className="text-base font-extrabold">
@@ -123,7 +123,7 @@ export const CompareBarAndModal: React.FC<CompareBarAndModalProps> = ({
                             type="button"
                             onClick={() => onRemoveProduct(p.id)}
                             aria-label={`Xóa ${p.name}`}
-                            className="absolute top-2 right-2 text-slate-400 hover:text-[#D7150E] cursor-pointer"
+                            className="absolute top-2 right-2 text-slate-400 hover:text-[#DC0A0A] cursor-pointer"
                           >
                             <X className="w-4 h-4" />
                           </button>
@@ -136,17 +136,17 @@ export const CompareBarAndModal: React.FC<CompareBarAndModalProps> = ({
                               onCloseModal();
                               onSelectProduct(p.id);
                             }}
-                            className="text-xs font-bold text-slate-900 hover:text-[#D7150E] line-clamp-2 text-left cursor-pointer"
+                            className="text-xs font-bold text-slate-900 hover:text-[#DC0A0A] line-clamp-2 text-left cursor-pointer"
                           >
                             {p.name}
                           </button>
-                          <div className="mt-2 text-sm font-extrabold text-[#D7150E] tabular-nums">
+                          <div className="mt-2 text-sm font-extrabold text-[#DC0A0A] tabular-nums">
                             {formatVnd(p.price)}
                           </div>
                           <button
                             type="button"
                             onClick={() => onAddToCart(p.id)}
-                            className="mt-2.5 w-full py-1.5 rounded bg-[#D7150E] hover:bg-[#950C07] text-white text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer"
+                            className="mt-2.5 w-full py-1.5 rounded bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer"
                           >
                             <ShoppingCart className="w-3.5 h-3.5" />
                             <span>Thêm vào giỏ</span>
@@ -188,7 +188,7 @@ export const CompareBarAndModal: React.FC<CompareBarAndModalProps> = ({
                   <tr>
                     <td className="py-3 px-3 font-bold text-slate-700 bg-slate-50">Giao hàng</td>
                     {compareProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-3 font-semibold text-[#D7150E]">
+                      <td key={p.id} className="py-3 px-3 font-semibold text-[#DC0A0A]">
                         {p.shippingLabel}
                       </td>
                     ))}

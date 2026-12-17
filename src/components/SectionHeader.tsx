@@ -15,7 +15,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
     <div className="relative mb-4 border-b border-slate-200 bg-white rounded-t-lg overflow-hidden">
       <div className="flex items-center justify-between gap-4 pr-4">
         <div className="flex items-center min-w-0">
-          <div className="hlt-section-tab bg-[#D7150E] text-white pl-5 pr-10 py-2.5 shrink-0">
+          <div className="hlt-section-tab bg-[#DC0A0A] text-white pl-5 pr-10 py-2.5 shrink-0">
             <h2 className="text-sm sm:text-[15px] font-extrabold tracking-wide uppercase whitespace-nowrap">
               {title}
             </h2>
@@ -26,7 +26,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
             height="32"
             viewBox="0 0 130 32"
             fill="none"
-            className="hidden sm:block -ml-3 shrink-0 text-[#D7150E]"
+            className="hidden sm:block -ml-3 shrink-0 text-[#DC0A0A]"
             aria-hidden="true"
           >
             <path d="M0 24 L26 24 L38 12 L116 12" stroke="currentColor" strokeWidth="1.25" strokeOpacity="0.45" />
@@ -40,14 +40,14 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           <button
             type="button"
             onClick={onAction}
-            className="text-xs sm:text-[13px] font-semibold text-[#D7150E] hover:text-[#950C07] whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-xs sm:text-[13px] font-semibold text-[#DC0A0A] hover:text-[#8F0007] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {actionLabel}
           </button>
         )}
       </div>
       {/* Fine crimson top-rail accent */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#D7150E] via-[#D7150E]/35 to-transparent" />
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#DC0A0A] via-[#DC0A0A]/35 to-transparent" />
     </div>
   );
 };

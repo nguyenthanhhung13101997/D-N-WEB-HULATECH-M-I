@@ -1,9 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronRight, Filter, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Filter, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import { CATEGORIES, PARTNER_BRANDS, PRODUCTS } from '../data/catalog';
 import type { AppView, CatalogFilterState, Product, SortOption } from '../types/store';
-import { filterAndSortProducts } from '../utils/storeLogic';
+import { filterAndSortProducts, paginateItems } from '../utils/storeLogic';
 import { ProductCard } from './ProductCard';
+
+const MOBILE_PAGE_SIZE = 10; // 2 products per row x 5 rows
+const DESKTOP_PAGE_SIZE = 12; // 3x4 on tablet, 4x3 on desktop
 
 interface CatalogViewProps {
   initialCategoryId?: string;
@@ -45,6 +48,20 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     sort: 'popular',
   });
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
+  );
+  const gridTopRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const media = window.matchMedia('(max-width: 639px)');
+    const handleChange = () => setIsMobileViewport(media.matches);
+    handleChange();
+    media.addEventListener('change', handleChange);
+    return () => media.removeEventListener('change', handleChange);
+  }, []);
 
   useEffect(() => {
     setFilters({
@@ -57,6 +74,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       promoOnly: Boolean(initialPromoOnly),
       sort: 'popular',
     });
+    setCurrentPage(1);
   }, [initialCategoryId, initialSubcategoryId, initialBrand, initialQuery, initialPromoOnly]);
 
   const activeCategory = useMemo(
@@ -70,6 +88,33 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   );
 
   const results = useMemo(() => filterAndSortProducts(PRODUCTS, filters), [filters]);
+  const pageSize = isMobileViewport ? MOBILE_PAGE_SIZE : DESKTOP_PAGE_SIZE;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [
+    filters.categoryId,
+    filters.subcategoryId,
+    filters.brand,
+    filters.query,
+    filters.priceRange,
+    filters.shipping,
+    filters.promoOnly,
+    filters.sort,
+  ]);
+
+  const pagination = useMemo(
+    () => paginateItems(results, currentPage, pageSize),
+    [results, currentPage, pageSize]
+  );
+
+  const handlePageChange = (nextPage: number) => {
+    const clamped = Math.min(Math.max(1, nextPage), pagination.totalPages);
+    setCurrentPage(clamped);
+    if (gridTopRef.current) {
+      gridTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const resetFilters = () => {
     setFilters({
@@ -114,7 +159,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             }
             className={`w-full text-left px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer ${
               filters.categoryId === 'all'
-                ? 'bg-[#FEF2F2] text-[#D7150E] font-semibold'
+                ? 'bg-[#FFF1F1] text-[#DC0A0A] font-semibold'
                 : 'text-slate-700 hover:bg-slate-100'
             }`}
           >
@@ -135,7 +180,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   }
                   className={`w-full text-left px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-[#FEF2F2] text-[#D7150E] font-semibold'
+                      ? 'bg-[#FFF1F1] text-[#DC0A0A] font-semibold'
                       : 'text-slate-700 hover:bg-slate-100'
                   }`}
                 >
@@ -152,8 +197,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                         }
                         className={`w-full text-left px-2 py-1 rounded text-xs transition-colors cursor-pointer ${
                           filters.subcategoryId === sub.id
-                            ? 'text-[#D7150E] font-bold bg-[#FEF2F2]'
-                            : 'text-slate-600 hover:text-[#D7150E]'
+                            ? 'text-[#DC0A0A] font-bold bg-[#FFF1F1]'
+                            : 'text-slate-600 hover:text-[#DC0A0A]'
                         }`}
                       >
                         {sub.name}
@@ -178,8 +223,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             onClick={() => setFilters((f) => ({ ...f, brand: 'all' }))}
             className={`px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
               filters.brand === 'all'
-                ? 'bg-[#D7150E] text-white border-[#D7150E]'
-                : 'bg-white text-slate-700 border-slate-200 hover:border-[#D7150E]'
+                ? 'bg-[#DC0A0A] text-white border-[#DC0A0A]'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-[#DC0A0A]'
             }`}
           >
             Tất cả
@@ -191,8 +236,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               onClick={() => setFilters((f) => ({ ...f, brand }))}
               className={`px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
                 filters.brand.toLowerCase() === brand.toLowerCase()
-                  ? 'bg-[#D7150E] text-white border-[#D7150E]'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-[#D7150E]'
+                  ? 'bg-[#DC0A0A] text-white border-[#DC0A0A]'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-[#DC0A0A]'
               }`}
             >
               {brand}
@@ -229,7 +274,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     priceRange: opt.value as CatalogFilterState['priceRange'],
                   }))
                 }
-                className="accent-[#D7150E]"
+                className="accent-[#DC0A0A]"
               />
               <span>{opt.label}</span>
             </label>
@@ -252,7 +297,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 shipping: e.target.checked ? 'express' : 'all',
               }))
             }
-            className="accent-[#D7150E] rounded"
+            className="accent-[#DC0A0A] rounded"
           />
           <span>Chỉ hiện hàng giao hỏa tốc 2–3h</span>
         </label>
@@ -264,7 +309,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             onChange={(e) =>
               setFilters((f) => ({ ...f, promoOnly: e.target.checked }))
             }
-            className="accent-[#D7150E] rounded"
+            className="accent-[#DC0A0A] rounded"
           />
           <span>Chỉ hiện sản phẩm đang giảm giá</span>
         </label>
@@ -274,7 +319,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         <button
           type="button"
           onClick={resetFilters}
-          className="w-full py-2 px-3 rounded-md border border-slate-300 text-xs font-semibold text-slate-700 hover:border-[#D7150E] hover:text-[#D7150E] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          className="w-full py-2 px-3 rounded-md border border-slate-300 text-xs font-semibold text-slate-700 hover:border-[#DC0A0A] hover:text-[#DC0A0A] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Xóa toàn bộ bộ lọc</span>
@@ -290,7 +335,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate({ type: 'home' })}
-          className="hover:text-[#D7150E] cursor-pointer"
+          className="hover:text-[#DC0A0A] cursor-pointer"
         >
           Trang chủ
         </button>
@@ -302,14 +347,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         {/* Desktop Sidebar */}
         <aside className="hidden lg:block bg-white border border-slate-200 rounded-lg p-4 sticky top-24">
           <div className="flex items-center gap-2 pb-3 mb-4 border-b border-slate-100">
-            <SlidersHorizontal className="w-4 h-4 text-[#D7150E]" />
+            <SlidersHorizontal className="w-4 h-4 text-[#DC0A0A]" />
             <h2 className="text-sm font-extrabold text-slate-900">Bộ lọc sản phẩm</h2>
           </div>
           {filterPanel}
         </aside>
 
         {/* Main Product Grid Area */}
-        <div className="min-w-0">
+        <div ref={gridTopRef} className="min-w-0 scroll-mt-20">
           {/* Header & Sort Controls */}
           <div className="bg-white border border-slate-200 rounded-lg p-4 mb-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -326,7 +371,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   onClick={() => setMobileFilterOpen(true)}
                   className="lg:hidden px-3 py-2 rounded-md border border-slate-300 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5"
                 >
-                  <Filter className="w-3.5 h-3.5 text-[#D7150E]" />
+                  <Filter className="w-3.5 h-3.5 text-[#DC0A0A]" />
                   <span>Bộ lọc</span>
                 </button>
 
@@ -339,7 +384,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   onChange={(e) =>
                     setFilters((f) => ({ ...f, sort: e.target.value as SortOption }))
                   }
-                  className="px-3 py-2 rounded-md border border-slate-300 text-xs font-semibold text-slate-800 bg-white focus:outline-none focus:border-[#D7150E] cursor-pointer"
+                  className="px-3 py-2 rounded-md border border-slate-300 text-xs font-semibold text-slate-800 bg-white focus:outline-none focus:border-[#DC0A0A] cursor-pointer"
                 >
                   <option value="popular">Phổ biến nhất</option>
                   <option value="bestselling">Bán chạy nhất</option>
@@ -358,7 +403,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setFilters((f) => ({ ...f, query: '' }))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF2F2] text-[#D7150E] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FFF1F1] text-[#DC0A0A] font-semibold cursor-pointer"
                   >
                     Từ khóa: &ldquo;{filters.query}&rdquo; <X className="w-3 h-3" />
                   </button>
@@ -369,7 +414,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                     onClick={() =>
                       setFilters((f) => ({ ...f, categoryId: 'all', subcategoryId: 'all' }))
                     }
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF2F2] text-[#D7150E] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FFF1F1] text-[#DC0A0A] font-semibold cursor-pointer"
                   >
                     {activeCategory.name} <X className="w-3 h-3" />
                   </button>
@@ -378,7 +423,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setFilters((f) => ({ ...f, brand: 'all' }))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF2F2] text-[#D7150E] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FFF1F1] text-[#DC0A0A] font-semibold cursor-pointer"
                   >
                     Hãng: {filters.brand} <X className="w-3 h-3" />
                   </button>
@@ -387,7 +432,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setFilters((f) => ({ ...f, promoOnly: false }))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FEF2F2] text-[#D7150E] font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FFF1F1] text-[#DC0A0A] font-semibold cursor-pointer"
                   >
                     Đang khuyến mại <X className="w-3 h-3" />
                   </button>
@@ -395,7 +440,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="text-slate-500 hover:text-[#D7150E] underline ml-1 cursor-pointer"
+                  className="text-slate-500 hover:text-[#DC0A0A] underline ml-1 cursor-pointer"
                 >
                   Đặt lại
                 </button>
@@ -433,7 +478,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   }
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 border transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-[#D7150E] text-white border-[#D7150E]'
+                      ? 'bg-[#DC0A0A] text-white border-[#DC0A0A]'
                       : 'bg-white text-zinc-700 border-zinc-200'
                   }`}
                 >
@@ -443,73 +488,19 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             })}
           </div>
 
-          {/* Product Grid (Desktop) / Horizontal Category Shelves (Mobile) or Empty State */}
+          {/* Responsive Product Grid (2 cols x 5 rows on Mobile, 3-4 cols on Tablet/PC) + Pagination */}
           {results.length > 0 ? (
             <>
-              {/* Mobile (< sm): Horizontal swipeable rows grouped by category */}
-              <div className="sm:hidden space-y-6">
-                {CATEGORIES.map((cat) => {
-                  const catItems = results.filter((p) => p.categoryId === cat.id);
-                  if (catItems.length === 0) return null;
-                  return (
-                    <section key={cat.id} aria-label={cat.name}>
-                      <div className="flex items-center justify-between gap-2 mb-2.5">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="w-1 h-4 rounded-full bg-[#D7150E] shrink-0" aria-hidden="true" />
-                          <h2 className="font-display text-[15px] font-extrabold text-zinc-950 truncate">
-                            {cat.name}
-                          </h2>
-                          <span className="text-[11px] font-semibold text-zinc-400 tabular-nums shrink-0">
-                            ({catItems.length})
-                          </span>
-                        </div>
-                        {filters.categoryId === 'all' && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setFilters((f) => ({
-                                ...f,
-                                categoryId: cat.id,
-                                subcategoryId: 'all',
-                              }))
-                            }
-                            className="text-xs font-bold text-[#D7150E] whitespace-nowrap shrink-0 cursor-pointer"
-                          >
-                            Xem nhóm →
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="flex flex-row gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-2">
-                        {catItems.map((product) => (
-                          <div
-                            key={product.id}
-                            className="w-[74vw] max-w-[268px] shrink-0 snap-start"
-                          >
-                            <ProductCard
-                              product={product}
-                              isCompared={compareIds.includes(product.id)}
-                              onSelect={(id) => onNavigate({ type: 'product', productId: id })}
-                              onToggleCompare={onToggleCompare}
-                              onAddToCart={onAddToCart}
-                              onRequestQuote={onRequestQuote}
-                              onQuickView={onQuickView}
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                  );
-                })}
-              </div>
-
-              {/* Tablet & Desktop (>= sm): Responsive Multi-Column Grid */}
-              <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">
-                {results.map((product) => (
+              <div
+                data-testid="catalog-product-grid"
+                className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5"
+              >
+                {pagination.items.map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
                     isCompared={compareIds.includes(product.id)}
+                    compactMobile
                     onSelect={(id) => onNavigate({ type: 'product', productId: id })}
                     onToggleCompare={onToggleCompare}
                     onAddToCart={onAddToCart}
@@ -518,6 +509,72 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   />
                 ))}
               </div>
+
+              {/* Pagination Summary & Controls */}
+              <nav
+                aria-label="Phân trang danh mục sản phẩm"
+                className="mt-6 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <p className="text-xs text-slate-600 text-center sm:text-left tabular-nums">
+                  Hiển thị{' '}
+                  <strong className="text-slate-900">
+                    {pagination.startIndex}–{pagination.endIndex}
+                  </strong>{' '}
+                  / <strong className="text-slate-900">{pagination.totalItems}</strong> sản phẩm ·
+                  Trang{' '}
+                  <strong className="text-[#DC0A0A]">
+                    {pagination.currentPage}/{pagination.totalPages}
+                  </strong>
+                </p>
+
+                {pagination.totalPages > 1 && (
+                  <div className="flex items-center justify-center sm:justify-end gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(pagination.currentPage - 1)}
+                      disabled={!pagination.hasPrev}
+                      aria-label="Trang trước"
+                      className="h-9 px-2.5 sm:px-3 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:border-[#DC0A0A] hover:text-[#DC0A0A] disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                      <span className="hidden xs:inline sm:inline">Trước</span>
+                    </button>
+
+                    {Array.from({ length: pagination.totalPages }, (_, idx) => idx + 1).map(
+                      (pageNum) => {
+                        const isActive = pageNum === pagination.currentPage;
+                        return (
+                          <button
+                            key={pageNum}
+                            type="button"
+                            onClick={() => handlePageChange(pageNum)}
+                            aria-label={`Trang ${pageNum}`}
+                            aria-current={isActive ? 'page' : undefined}
+                            className={`min-w-[36px] h-9 px-2.5 rounded-lg text-xs font-bold tabular-nums transition-colors cursor-pointer ${
+                              isActive
+                                ? 'hlt-brand-gradient text-white shadow-xs'
+                                : 'bg-white border border-slate-300 text-slate-700 hover:border-[#DC0A0A] hover:text-[#DC0A0A]'
+                            }`}
+                          >
+                            {pageNum}
+                          </button>
+                        );
+                      }
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(pagination.currentPage + 1)}
+                      disabled={!pagination.hasNext}
+                      aria-label="Xem trang tiếp theo"
+                      className="h-9 px-3 sm:px-3.5 rounded-lg bg-[#0B0C0E] hover:bg-[#DC0A0A] disabled:bg-slate-200 disabled:text-slate-400 disabled:pointer-events-none text-white text-xs font-bold inline-flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      <span>Trang tiếp theo</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </nav>
             </>
           ) : (
             <div className="bg-white border border-slate-200 rounded-lg p-10 text-center">
@@ -531,14 +588,14 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-4 py-2 rounded-md border border-slate-300 text-sm font-semibold text-slate-700 hover:border-[#D7150E] hover:text-[#D7150E] cursor-pointer"
+                  className="px-4 py-2 rounded-md border border-slate-300 text-sm font-semibold text-slate-700 hover:border-[#DC0A0A] hover:text-[#DC0A0A] cursor-pointer"
                 >
                   Xem tất cả sản phẩm
                 </button>
                 <button
                   type="button"
                   onClick={() => onRequestQuote(filters.query || resolvedTitle)}
-                  className="px-4 py-2 rounded-md bg-[#D7150E] hover:bg-[#950C07] text-white text-sm font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-md bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-sm font-semibold cursor-pointer"
                 >
                   Yêu cầu báo giá mã hàng
                 </button>

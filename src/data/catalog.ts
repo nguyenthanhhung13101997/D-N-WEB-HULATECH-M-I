@@ -20,11 +20,8 @@ export const COMPANY_INFO = {
 };
 
 export const CONSULTANTS: Consultant[] = [
-  { id: 'c1', name: 'Ms. Phương Thảo', role: 'Kinh doanh dự án', phone: '0973 464 486', zalo: '0973464486' },
-  { id: 'c2', name: 'Mr. Minh Đức', role: 'Tư vấn giải pháp mạng', phone: '0925 020 668', zalo: '0925020668' },
-  { id: 'c3', name: 'Ms. Thu Huyền', role: 'Báo giá cáp & tủ rack', phone: '0968 412 886', zalo: '0968412886' },
-  { id: 'c4', name: 'Mr. Hoàng Nam', role: 'Kỹ sư hạ tầng quang', phone: '0984 520 668', zalo: '0984520668' },
-  { id: 'c5', name: 'Mr. Quốc Khánh', role: 'Hỗ trợ kỹ thuật & CO/CQ', phone: '0971 388 486', zalo: '0971388486' },
+  { id: 'c1', name: 'Mr. Hùng', role: 'Kinh doanh dự án & Giải pháp mạng', phone: '0973 464 486', zalo: '0973464486' },
+  { id: 'c2', name: 'Ms. Lan', role: 'Tư vấn & Báo giá thiết bị', phone: '0925 020 668', zalo: '0925020668' },
 ];
 
 export const PARTNER_BRANDS = [

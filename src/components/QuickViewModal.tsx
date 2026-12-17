@@ -74,7 +74,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
           <div className="md:col-span-5 space-y-3">
             <div className="relative aspect-[4/3] bg-[#F8F9FB] border border-zinc-200 rounded-xl p-5 flex items-center justify-center">
               {discountPct && (
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#D7150E] text-white text-xs font-bold tabular-nums">
+                <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#DC0A0A] text-white text-xs font-bold tabular-nums">
                   -{discountPct}%
                 </span>
               )}
@@ -83,11 +83,11 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
 
             <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-2 text-xs text-zinc-600">
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#D7150E] shrink-0" />
+                <Truck className="w-4 h-4 text-[#DC0A0A] shrink-0" />
                 <span>Giao hỏa tốc 2–3h tại Hà Nội · Toàn quốc 1–3 ngày</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#D7150E] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#DC0A0A] shrink-0" />
                 <span>Chính hãng {product.brand} · Đầy đủ CO/CQ &amp; VAT</span>
               </div>
             </div>
@@ -114,7 +114,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
               </h2>
 
               <div className="mt-3 flex items-baseline gap-2.5">
-                <span className="font-display text-2xl font-extrabold text-[#D7150E] tabular-nums">
+                <span className="font-display text-2xl font-extrabold text-[#DC0A0A] tabular-nums">
                   {formatVnd(effectiveUnitPrice)}
                 </span>
                 {product.originalPrice && product.price !== null && (
@@ -145,7 +145,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                           onClick={() => setQuantity(tier.minQty)}
                           className={`p-2 rounded-lg border text-center transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#FEF2F2] border-[#D7150E] text-[#D7150E]'
+                              ? 'bg-[#FFF1F1] border-[#DC0A0A] text-[#DC0A0A]'
                               : 'bg-white border-zinc-200 text-zinc-700 hover:border-zinc-400'
                           }`}
                         >
@@ -164,7 +164,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
               <ul className="mt-4 space-y-1.5 text-xs text-zinc-600">
                 {product.highlights.slice(0, 4).map((h) => (
                   <li key={h.label} className="flex gap-1.5">
-                    <span className="text-[#D7150E] font-bold">•</span>
+                    <span className="text-[#DC0A0A] font-bold">•</span>
                     <span>
                       <strong className="text-zinc-800">{h.label}:</strong> {h.value}
                     </span>
@@ -204,7 +204,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                       onBuyNow(product.id, quantity);
                       onClose();
                     }}
-                    className="flex-1 py-2.5 px-4 rounded-lg bg-[#D7150E] hover:bg-[#A80F0A] text-white text-sm font-bold transition-colors whitespace-nowrap cursor-pointer"
+                    className="flex-1 py-2.5 px-4 rounded-lg bg-[#DC0A0A] hover:bg-[#A30006] text-white text-sm font-bold transition-colors whitespace-nowrap cursor-pointer"
                   >
                     Đặt mua ngay
                   </button>
@@ -228,7 +228,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                     onClose();
                     onOpenQuote(`${product.name} (${product.sku})`);
                   }}
-                  className="w-full py-3 rounded-lg bg-[#D7150E] hover:bg-[#A80F0A] text-white text-sm font-bold cursor-pointer"
+                  className="w-full py-3 rounded-lg bg-[#DC0A0A] hover:bg-[#A30006] text-white text-sm font-bold cursor-pointer"
                 >
                   Yêu cầu báo giá dự án ngay
                 </button>
@@ -240,7 +240,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                   onClose();
                   onOpenDetail(product.id);
                 }}
-                className="w-full text-center text-xs font-bold text-zinc-600 hover:text-[#D7150E] inline-flex items-center justify-center gap-1 cursor-pointer"
+                className="w-full text-center text-xs font-bold text-zinc-600 hover:text-[#DC0A0A] inline-flex items-center justify-center gap-1 cursor-pointer"
               >
                 <span>Xem chi tiết đầy đủ, Datasheet PDF &amp; đánh giá</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --hulatech: #d7150e;
-  --hulatech-dark: #a80f0a;
-  --hulatech-darker: #7f0a06;
-  --hulatech-tint: #fef2f2;
-  --hulatech-obsidian: #0b0f17;
-  --hulatech-obsidian-surface: #131926;
-  --hulatech-text: #0f172a;
+  /* Official Hulatech HLT Logo Palette: Signal Red × Deep Ruby × Jet Obsidian × Cool White */
+  --hulatech: #dc0a0a;
+  --hulatech-bright: #e60000;
+  --hulatech-dark: #a30006;
+  --hulatech-darker: #7a0006;
+  --hulatech-tint: #fff1f1;
+  --hulatech-carbon: #0b0c0e;
+  --hulatech-carbon-surface: #14161a;
+  --hulatech-text: #0b0c0e;
   --hulatech-muted: #52525b;
-  --hulatech-canvas: #fafafa;
+  --hulatech-canvas: #f5f6f8;
   --hulatech-surface: #ffffff;
-  --hulatech-border: #e4e4e7;
+  --hulatech-stone: #eceef2;
+  --hulatech-border: #e2e5eb;
 }
 
 @layer base {
@@ -45,11 +48,38 @@
   }
 }
 
+/* Signature Metallic Signal Red → Deep Ruby brand gradient (derived directly from HLT 'T' mark) */
+.hlt-brand-gradient {
+  background-image: linear-gradient(135deg, #e60c0c 0%, #c80008 55%, #8f0007 100%);
+}
+.hlt-brand-gradient:hover {
+  background-image: linear-gradient(135deg, #cc0000 0%, #a80006 55%, #750005 100%);
+}
+
+/* Crisp Architectural Brand Hero Backdrop: Cool White with subtle Signal Red radial aura */
+.hlt-brand-hero-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 88% 8%, rgba(220, 10, 10, 0.085) 0%, rgba(220, 10, 10, 0.02) 48%, transparent 78%),
+    radial-gradient(ellipse 45% 40% at 8% 92%, rgba(11, 12, 14, 0.035) 0%, transparent 70%),
+    linear-gradient(to right, rgba(11, 12, 14, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 12, 14, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Subtle architectural blueprint grid for light editorial surfaces */
+.hlt-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 12, 14, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 12, 14, 0.038) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
 /* Subtle architectural technical grid for dark obsidian showcase bands */
 .hlt-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 

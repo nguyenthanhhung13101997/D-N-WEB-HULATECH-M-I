@@ -65,7 +65,7 @@ export const ProductCarouselSection: React.FC<ProductCarouselSectionProps> = ({
                 type="button"
                 onClick={() => scrollByAmount(-1)}
                 aria-label={`Xem sản phẩm trước trong mục ${title}`}
-                className="hidden md:flex absolute left-1.5 top-[88px] z-10 w-9 h-9 rounded-full bg-white/95 border border-slate-200 shadow-md text-slate-600 hover:text-[#D7150E] hover:border-[#D7150E] items-center justify-center transition-colors cursor-pointer"
+                className="hidden md:flex absolute left-1.5 top-[88px] z-10 w-9 h-9 rounded-full bg-white/95 border border-slate-200 shadow-md text-slate-600 hover:text-[#DC0A0A] hover:border-[#DC0A0A] items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -73,7 +73,7 @@ export const ProductCarouselSection: React.FC<ProductCarouselSectionProps> = ({
                 type="button"
                 onClick={() => scrollByAmount(1)}
                 aria-label={`Xem sản phẩm tiếp theo trong mục ${title}`}
-                className="hidden md:flex absolute right-1.5 top-[88px] z-10 w-9 h-9 rounded-full bg-white/95 border border-slate-200 shadow-md text-slate-600 hover:text-[#D7150E] hover:border-[#D7150E] items-center justify-center transition-colors cursor-pointer"
+                className="hidden md:flex absolute right-1.5 top-[88px] z-10 w-9 h-9 rounded-full bg-white/95 border border-slate-200 shadow-md text-slate-600 hover:text-[#DC0A0A] hover:border-[#DC0A0A] items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -86,7 +86,7 @@ export const ProductCarouselSection: React.FC<ProductCarouselSectionProps> = ({
           <button
             type="button"
             onClick={onViewAll}
-            className="px-6 py-2 rounded-md bg-[#D7150E] hover:bg-[#950C07] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+            className="px-6 py-2 rounded-md bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
           >
             Xem tất cả sản phẩm »
           </button>

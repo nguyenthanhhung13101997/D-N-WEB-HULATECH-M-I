@@ -31,143 +31,201 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
   onNavigate,
   onPlayVideo,
 }) => {
+  const featuredVideo = VIDEOS[0];
+  const secondaryVideos = VIDEOS.slice(1, 4);
+
   return (
-    <div className="max-w-[1280px] mx-auto px-4 lg:px-6 space-y-8 mb-12">
-      {/* Tin tức trong ngày */}
-      <section className="bg-white border border-zinc-200 rounded-2xl p-5 lg:p-6 shadow-xs overflow-hidden">
-        <div className="flex items-center justify-between gap-4 pb-3.5 mb-5 border-b border-zinc-200">
+    <div className="max-w-[1280px] mx-auto px-4 lg:px-6 space-y-10 mb-14">
+      {/* Unified Editorial Knowledge & Hardware Inspection Hub (Distinct from VTX stacked boxes) */}
+      <section aria-label="Trung tâm tri thức và kiểm định thiết bị">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
-            <div className="text-[11px] font-bold text-[#D7150E] mb-0.5">Kiến thức hạ tầng &amp; ELV</div>
-            <h2 className="font-display text-lg sm:text-xl font-extrabold text-zinc-950">
-              Tin tức &amp; Tư vấn kỹ thuật
+            <div className="text-xs font-extrabold uppercase tracking-wide text-[#DC0A0A] mb-1">
+              Kiểm định thực tế tại kho &amp; Tài liệu kỹ sư ELV
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B0C0E] tracking-tight">
+              Trung tâm Tri thức &amp; Video Review
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate({ type: 'news' })}
-            className="text-xs sm:text-sm font-semibold text-[#D7150E] hover:text-[#950C07] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
-          >
-            <span>Tất cả tin tức</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-4 text-xs font-bold">
+            <button
+              type="button"
+              onClick={() => onNavigate({ type: 'videos' })}
+              className="text-zinc-700 hover:text-[#DC0A0A] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+            >
+              <span>Tất cả video</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+            <span className="text-zinc-300" aria-hidden="true">|</span>
+            <button
+              type="button"
+              onClick={() => onNavigate({ type: 'news' })}
+              className="text-[#DC0A0A] hover:text-[#A30006] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+            >
+              <span>Thư viện kỹ thuật</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
 
-        <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-5 px-5 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
-          {ARTICLES.slice(0, 4).map((art) => (
-            <article
-              key={art.id}
-              className="group w-[76vw] max-w-[275px] sm:w-auto sm:max-w-none shrink-0 snap-start flex flex-col"
-            >
-              <button
-                type="button"
-                onClick={() => onNavigate({ type: 'news', articleId: art.id })}
-                className="aspect-[16/10] rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 mb-3 cursor-pointer"
-              >
-                <ProductVisual
-                  variant={art.coverVariant}
-                  alt={art.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </button>
-              <div className="text-[11px] text-zinc-500 mb-1">
-                <span className="font-semibold text-zinc-700">{art.category}</span>
-                <span className="mx-1.5" aria-hidden="true">·</span>
-                <time>{art.date}</time>
-              </div>
-              <h3 className="text-sm font-bold text-zinc-900 leading-snug line-clamp-2 group-hover:text-[#D7150E] transition-colors">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left 7 Columns: Flagship Lab Video + 3 Companion Clips */}
+          <div className="lg:col-span-7 flex flex-col gap-4">
+            {featuredVideo && (
+              <article className="group relative rounded-2xl overflow-hidden bg-[#0B0C0E] border border-[#E2E5EB] flex-1 min-h-[240px] sm:min-h-[290px]">
                 <button
                   type="button"
-                  onClick={() => onNavigate({ type: 'news', articleId: art.id })}
-                  className="text-left cursor-pointer"
+                  onClick={() => onPlayVideo(featuredVideo)}
+                  className="w-full h-full text-left block relative cursor-pointer"
                 >
-                  {art.title}
+                  <div className="absolute inset-0 bg-zinc-900">
+                    <ProductVisual
+                      variant={featuredVideo.coverVariant}
+                      alt={featuredVideo.title}
+                      className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+                  </div>
+
+                  <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between min-h-[240px] sm:min-h-[290px]">
+                    <div className="flex items-center justify-between text-xs text-white/90 font-semibold">
+                      <span>{featuredVideo.platform} · Kiểm định kho Hulatech</span>
+                      <span className="font-mono-tech bg-black/60 px-2 py-0.5 rounded">
+                        {featuredVideo.duration}
+                      </span>
+                    </div>
+
+                    <div className="flex items-end justify-between gap-4">
+                      <div className="space-y-1.5 max-w-lg">
+                        <h3 className="font-display text-lg sm:text-xl font-extrabold text-white leading-snug group-hover:text-red-200 transition-colors">
+                          {featuredVideo.title}
+                        </h3>
+                        <div className="text-xs text-zinc-300">
+                          {featuredVideo.date} · {featuredVideo.views} lượt xem
+                        </div>
+                      </div>
+                      <span className="w-12 h-12 rounded-full hlt-brand-gradient text-white flex items-center justify-center shadow-xl shrink-0 transition-transform group-hover:scale-105">
+                        <Play className="w-5 h-5 fill-white ml-0.5" />
+                      </span>
+                    </div>
+                  </div>
                 </button>
-              </h3>
-              <p className="mt-1.5 text-xs text-zinc-500 line-clamp-2 leading-relaxed">
-                {art.excerpt}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
+              </article>
+            )}
 
-      {/* Video mới nhất */}
-      <section className="bg-white border border-zinc-200 rounded-2xl p-5 lg:p-6 shadow-xs overflow-hidden">
-        <div className="flex items-center justify-between gap-4 pb-3.5 mb-5 border-b border-zinc-200">
-          <div>
-            <div className="text-[11px] font-bold text-[#D7150E] mb-0.5">Đánh giá thực tế tại kho</div>
-            <h2 className="font-display text-lg sm:text-xl font-extrabold text-zinc-950">
-              Video Review mới nhất
-            </h2>
+            {/* Companion Video Rail (Horizontal swipe on mobile, 3-col on sm+) */}
+            <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3">
+              {secondaryVideos.map((vid) => (
+                <article
+                  key={vid.id}
+                  className="group w-[72vw] max-w-[240px] sm:w-auto sm:max-w-none shrink-0 snap-start bg-white border border-[#E2E5EB] rounded-xl p-3 hover:border-[#DC0A0A]/50 transition-colors"
+                >
+                  <button
+                    type="button"
+                    onClick={() => onPlayVideo(vid)}
+                    className="w-full text-left cursor-pointer space-y-2"
+                  >
+                    <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-zinc-900">
+                      <ProductVisual
+                        variant={vid.coverVariant}
+                        alt={vid.title}
+                        className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      <span className="absolute bottom-1.5 right-1.5 font-mono-tech text-[10px] font-bold text-white bg-black/70 px-1.5 py-0.5 rounded">
+                        {vid.duration}
+                      </span>
+                      <span className="absolute inset-0 flex items-center justify-center">
+                        <span className="w-8 h-8 rounded-full hlt-brand-gradient text-white flex items-center justify-center shadow-md">
+                          <Play className="w-3.5 h-3.5 fill-white ml-0.5" />
+                        </span>
+                      </span>
+                    </div>
+                    <h3 className="text-xs font-bold text-[#0B0C0E] leading-snug line-clamp-2 group-hover:text-[#DC0A0A] transition-colors">
+                      {vid.title}
+                    </h3>
+                    <div className="text-[11px] text-zinc-500">
+                      {vid.platform} · {vid.views} lượt xem
+                    </div>
+                  </button>
+                </article>
+              ))}
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate({ type: 'videos' })}
-            className="text-xs sm:text-sm font-semibold text-[#D7150E] hover:text-[#950C07] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
-          >
-            <span>Tất cả video</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
 
-        <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-5 px-5 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
-          {VIDEOS.map((vid) => (
-            <article
-              key={vid.id}
-              className="group w-[76vw] max-w-[275px] sm:w-auto sm:max-w-none shrink-0 snap-start"
-            >
-              <button
-                type="button"
-                onClick={() => onPlayVideo(vid)}
-                className="w-full text-left cursor-pointer"
-              >
-                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-zinc-900 border border-zinc-200 mb-2.5">
-                  <ProductVisual
-                    variant={vid.coverVariant}
-                    alt={vid.title}
-                    className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-[#D7150E]/90 group-hover:bg-[#D7150E] text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
-                      <Play className="w-5 h-5 fill-white ml-0.5" />
-                    </span>
-                  </div>
-                  <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[11px] font-semibold text-white">
-                    <span>{vid.platform}</span>
-                    <span className="font-mono-tech bg-black/60 px-1.5 py-0.5 rounded">
-                      {vid.duration}
-                    </span>
-                  </div>
-                </div>
-                <h3 className="text-sm font-bold text-zinc-900 leading-snug line-clamp-2 group-hover:text-[#D7150E] transition-colors">
-                  {vid.title}
+          {/* Right 5 Columns: Clean Editorial Article Ledger (No nested cards) */}
+          <div className="lg:col-span-5 bg-white border border-[#E2E5EB] rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-3.5 mb-1 border-b border-[#ECEEF2]">
+                <h3 className="font-display text-base font-extrabold text-[#0B0C0E]">
+                  Hướng dẫn &amp; Tiêu chuẩn thi công
                 </h3>
-                <div className="mt-1 text-[11px] text-zinc-500">
-                  {vid.date} · {vid.views} lượt xem
-                </div>
-              </button>
-            </article>
-          ))}
+                <span className="text-[11px] font-medium text-zinc-500">Biên tập bởi kỹ sư Hulatech</span>
+              </div>
+
+              <div className="divide-y divide-[#ECEEF2]">
+                {ARTICLES.slice(0, 4).map((art, idx) => (
+                  <article key={art.id} className="group py-4 first:pt-3 last:pb-2">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate({ type: 'news', articleId: art.id })}
+                      className="w-full text-left flex items-start gap-3.5 cursor-pointer"
+                    >
+                      <span className="font-mono-tech text-xs font-bold text-[#DC0A0A] pt-0.5 shrink-0">
+                        0{idx + 1}.
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[11px] text-zinc-500 mb-1">
+                          <span className="font-semibold text-zinc-700">{art.category}</span>
+                          <span className="mx-1.5" aria-hidden="true">·</span>
+                          <time>{art.date}</time>
+                        </div>
+                        <h4 className="text-sm font-bold text-[#111318] leading-snug line-clamp-2 group-hover:text-[#DC0A0A] transition-colors">
+                          {art.title}
+                        </h4>
+                        <p className="mt-1 text-xs text-zinc-500 line-clamp-2 leading-relaxed">
+                          {art.excerpt}
+                        </p>
+                      </div>
+                    </button>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigate({ type: 'news' })}
+              className="mt-4 w-full py-2.5 rounded-xl bg-[#F5F6F8] hover:bg-[#111318] text-[#111318] hover:text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <span>Đọc toàn bộ tài liệu kỹ thuật</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Partner Brand Strip */}
-      <section className="bg-white border border-zinc-200 rounded-2xl p-5 lg:p-6 shadow-xs">
-        <h2 className="text-center font-display text-xs sm:text-sm font-extrabold text-zinc-900 uppercase tracking-wider mb-4">
-          Phân phối chính hãng sản phẩm của các thương hiệu hàng đầu
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
-          {PARTNER_BRANDS.map((brand) => (
-            <button
-              key={brand}
-              type="button"
-              onClick={() => onNavigate({ type: 'catalog', brand })}
-              className="py-3 px-2 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-[#FEF2F2] hover:border-[#D7150E] text-center text-xs font-extrabold tracking-wide text-zinc-700 hover:text-[#D7150E] transition-colors cursor-pointer"
-            >
-              {brand}
-            </button>
-          ))}
+      {/* Architectural Authorized Brand Ledger (Minimal, non-boxed typography strip) */}
+      <section
+        aria-label="Thương hiệu phân phối chính hãng"
+        className="py-6 border-y border-[#E2E5EB]"
+      >
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="text-xs font-bold text-zinc-500 whitespace-nowrap shrink-0">
+            Đối tác phân phối ủy quyền
+          </div>
+          <div className="flex items-center gap-x-6 gap-y-2.5 overflow-x-auto no-scrollbar md:flex-wrap md:justify-end">
+            {PARTNER_BRANDS.map((brand) => (
+              <button
+                key={brand}
+                type="button"
+                onClick={() => onNavigate({ type: 'catalog', brand })}
+                className="font-display text-sm font-extrabold tracking-tight text-zinc-500 hover:text-[#DC0A0A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {brand}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
     </div>
@@ -236,7 +294,7 @@ export const VideoPlayerModal: React.FC<{
             <div className="min-w-0">
               <div className="text-[11px] text-slate-500">Sản phẩm trong video</div>
               <div className="text-sm font-bold text-slate-900 truncate">{linkedProduct.name}</div>
-              <div className="text-xs font-extrabold text-[#D7150E] tabular-nums">
+              <div className="text-xs font-extrabold text-[#DC0A0A] tabular-nums">
                 {formatVnd(linkedProduct.price)}
               </div>
             </div>
@@ -246,7 +304,7 @@ export const VideoPlayerModal: React.FC<{
                 onClose();
                 onSelectProduct(linkedProduct.id);
               }}
-              className="px-4 py-2 rounded-lg bg-[#D7150E] hover:bg-[#950C07] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-xs font-bold whitespace-nowrap cursor-pointer"
             >
               Xem chi tiết sản phẩm →
             </button>
@@ -275,7 +333,7 @@ export const NewsView: React.FC<{
         <button
           type="button"
           onClick={() => onNavigate({ type: 'news' })}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D7150E] hover:underline mb-4 cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DC0A0A] hover:underline mb-4 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Quay lại danh sách tin tức
@@ -283,7 +341,7 @@ export const NewsView: React.FC<{
 
         <article className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-xs">
           <div className="text-xs text-slate-500 mb-2">
-            <span className="font-semibold text-[#D7150E]">{activeArticle.category}</span>
+            <span className="font-semibold text-[#DC0A0A]">{activeArticle.category}</span>
             <span className="mx-2">·</span>
             <span>{activeArticle.author}</span>
             <span className="mx-2">·</span>
@@ -320,7 +378,7 @@ export const NewsView: React.FC<{
   return (
     <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-6">
       <nav className="flex items-center gap-1.5 text-xs text-slate-500 mb-4">
-        <button type="button" onClick={() => onNavigate({ type: 'home' })} className="hover:text-[#D7150E] cursor-pointer">
+        <button type="button" onClick={() => onNavigate({ type: 'home' })} className="hover:text-[#DC0A0A] cursor-pointer">
           Trang chủ
         </button>
         <ChevronRight className="w-3.5 h-3.5" />
@@ -341,7 +399,7 @@ export const NewsView: React.FC<{
           {filtered.map((art) => (
             <article
               key={art.id}
-              className="border border-slate-200 rounded-lg overflow-hidden hover:border-[#D7150E]/60 transition-colors flex flex-col"
+              className="border border-slate-200 rounded-lg overflow-hidden hover:border-[#DC0A0A]/60 transition-colors flex flex-col"
             >
               <button
                 type="button"
@@ -357,13 +415,13 @@ export const NewsView: React.FC<{
               <div className="p-4 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="text-[11px] text-slate-500 mb-1.5">
-                    <span className="font-semibold text-[#D7150E]">{art.category}</span> · {art.date} · {art.readTime}
+                    <span className="font-semibold text-[#DC0A0A]">{art.category}</span> · {art.date} · {art.readTime}
                   </div>
                   <h2 className="text-base font-bold text-slate-900 leading-snug mb-2">
                     <button
                       type="button"
                       onClick={() => onNavigate({ type: 'news', articleId: art.id })}
-                      className="text-left hover:text-[#D7150E] cursor-pointer"
+                      className="text-left hover:text-[#DC0A0A] cursor-pointer"
                     >
                       {art.title}
                     </button>
@@ -373,7 +431,7 @@ export const NewsView: React.FC<{
                 <button
                   type="button"
                   onClick={() => onNavigate({ type: 'news', articleId: art.id })}
-                  className="mt-4 text-xs font-bold text-[#D7150E] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="mt-4 text-xs font-bold text-[#DC0A0A] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   Đọc chi tiết <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -393,7 +451,7 @@ export const VideosView: React.FC<{
 }> = ({ onNavigate, onPlayVideo }) => (
   <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-6">
     <nav className="flex items-center gap-1.5 text-xs text-slate-500 mb-4">
-      <button type="button" onClick={() => onNavigate({ type: 'home' })} className="hover:text-[#D7150E] cursor-pointer">
+      <button type="button" onClick={() => onNavigate({ type: 'home' })} className="hover:text-[#DC0A0A] cursor-pointer">
         Trang chủ
       </button>
       <ChevronRight className="w-3.5 h-3.5" />
@@ -406,12 +464,12 @@ export const VideosView: React.FC<{
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
         {VIDEOS.map((vid) => (
-          <div key={vid.id} className="border border-slate-200 rounded-lg overflow-hidden hover:border-[#D7150E]/60 transition-colors">
+          <div key={vid.id} className="border border-slate-200 rounded-lg overflow-hidden hover:border-[#DC0A0A]/60 transition-colors">
             <button type="button" onClick={() => onPlayVideo(vid)} className="w-full text-left group cursor-pointer">
               <div className="relative aspect-video bg-slate-900">
                 <ProductVisual variant={vid.coverVariant} alt={vid.title} className="w-full h-full object-cover opacity-80" />
                 <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                  <span className="w-14 h-14 rounded-full bg-[#D7150E] text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                  <span className="w-14 h-14 rounded-full bg-[#DC0A0A] text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                     <Play className="w-6 h-6 fill-white ml-0.5" />
                   </span>
                 </div>
@@ -423,7 +481,7 @@ export const VideosView: React.FC<{
                 <div className="text-xs text-slate-500 mb-1">
                   {vid.platform} · {vid.date} · {vid.views} lượt xem
                 </div>
-                <h2 className="text-base font-bold text-slate-900 group-hover:text-[#D7150E]">{vid.title}</h2>
+                <h2 className="text-base font-bold text-slate-900 group-hover:text-[#DC0A0A]">{vid.title}</h2>
                 <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{vid.summary}</p>
               </div>
             </button>
@@ -443,7 +501,7 @@ export const AboutView: React.FC<{
     <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch">
         <div className="p-6 sm:p-8 flex flex-col justify-center">
-          <div className="text-xs font-bold text-[#D7150E] uppercase tracking-wider mb-2">
+          <div className="text-xs font-bold text-[#DC0A0A] uppercase tracking-wider mb-2">
             Về chúng tôi
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight text-balance">
@@ -456,14 +514,14 @@ export const AboutView: React.FC<{
             <button
               type="button"
               onClick={onOpenQuote}
-              className="px-5 py-2.5 rounded-lg bg-[#D7150E] hover:bg-[#950C07] text-white text-sm font-bold cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-sm font-bold cursor-pointer"
             >
               Nhận báo giá dự án
             </button>
             <button
               type="button"
               onClick={() => onNavigate({ type: 'catalog', title: 'Tất cả sản phẩm' })}
-              className="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:border-[#D7150E] hover:text-[#D7150E] text-sm font-semibold cursor-pointer"
+              className="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:border-[#DC0A0A] hover:text-[#DC0A0A] text-sm font-semibold cursor-pointer"
             >
               Xem danh mục sản phẩm
             </button>
@@ -496,7 +554,7 @@ export const AboutView: React.FC<{
         },
       ].map((card) => (
         <div key={card.title} className="bg-white border border-slate-200 rounded-lg p-5">
-          <ShieldCheck className="w-6 h-6 text-[#D7150E] mb-3" />
+          <ShieldCheck className="w-6 h-6 text-[#DC0A0A] mb-3" />
           <h2 className="text-base font-extrabold text-slate-900">{card.title}</h2>
           <p className="mt-2 text-xs text-slate-600 leading-relaxed">{card.desc}</p>
         </div>
@@ -521,7 +579,7 @@ export const PaymentGuideView: React.FC<{ onNavigate: (view: AppView) => void }>
   return (
     <div className="max-w-[960px] mx-auto px-4 py-6">
       <nav className="flex items-center gap-1.5 text-xs text-slate-500 mb-4">
-        <button type="button" onClick={() => onNavigate({ type: 'home' })} className="hover:text-[#D7150E] cursor-pointer">
+        <button type="button" onClick={() => onNavigate({ type: 'home' })} className="hover:text-[#DC0A0A] cursor-pointer">
           Trang chủ
         </button>
         <ChevronRight className="w-3.5 h-3.5" />
@@ -533,8 +591,8 @@ export const PaymentGuideView: React.FC<{ onNavigate: (view: AppView) => void }>
           Hướng dẫn thanh toán tại Hulatech Thịnh Phát
         </h1>
 
-        <div className="p-5 rounded-lg bg-[#FEF2F2] border border-[#D7150E]/20 space-y-2">
-          <div className="flex items-center gap-2 text-sm font-extrabold text-[#D7150E]">
+        <div className="p-5 rounded-lg bg-[#FFF1F1] border border-[#DC0A0A]/20 space-y-2">
+          <div className="flex items-center gap-2 text-sm font-extrabold text-[#DC0A0A]">
             <CreditCard className="w-5 h-5" />
             1. Chuyển khoản tài khoản công ty (Xuất hóa đơn VAT)
           </div>
@@ -544,13 +602,13 @@ export const PaymentGuideView: React.FC<{ onNavigate: (view: AppView) => void }>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <strong>Số tài khoản:</strong>{' '}
-              <span className="font-mono-tech font-bold text-[#D7150E] text-base">
+              <span className="font-mono-tech font-bold text-[#DC0A0A] text-base">
                 {COMPANY_INFO.bankAccount}
               </span>
               <button
                 type="button"
                 onClick={handleCopyBank}
-                className="px-2.5 py-1 rounded bg-white border border-slate-300 hover:border-[#D7150E] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded bg-white border border-slate-300 hover:border-[#DC0A0A] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Đã sao chép' : 'Sao chép STK'}</span>
@@ -615,29 +673,29 @@ export const ContactView: React.FC = () => {
           <h1 className="text-2xl font-extrabold text-slate-900">Liên hệ Hulatech Thịnh Phát</h1>
           <div className="space-y-3 text-sm text-slate-700">
             <div className="flex items-start gap-3">
-              <Building2 className="w-5 h-5 text-[#D7150E] shrink-0 mt-0.5" />
+              <Building2 className="w-5 h-5 text-[#DC0A0A] shrink-0 mt-0.5" />
               <div>
                 <div className="font-bold text-slate-900">{COMPANY_INFO.companyName}</div>
                 <div className="text-xs text-slate-500">MST: {COMPANY_INFO.taxCode}</div>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <MapPin className="w-5 h-5 text-[#D7150E] shrink-0 mt-0.5" />
+              <MapPin className="w-5 h-5 text-[#DC0A0A] shrink-0 mt-0.5" />
               <span>{COMPANY_INFO.address}</span>
             </div>
             <div className="flex items-center gap-3">
-              <Phone className="w-5 h-5 text-[#D7150E] shrink-0" />
+              <Phone className="w-5 h-5 text-[#DC0A0A] shrink-0" />
               <span>
-                Hotline: <strong className="text-[#D7150E]">{COMPANY_INFO.hotline}</strong> · Zalo:{' '}
+                Hotline: <strong className="text-[#DC0A0A]">{COMPANY_INFO.hotline}</strong> · Zalo:{' '}
                 <strong>{COMPANY_INFO.zalo}</strong>
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <Mail className="w-5 h-5 text-[#D7150E] shrink-0" />
+              <Mail className="w-5 h-5 text-[#DC0A0A] shrink-0" />
               <span>{COMPANY_INFO.email}</span>
             </div>
             <div className="flex items-center gap-3">
-              <Clock className="w-5 h-5 text-[#D7150E] shrink-0" />
+              <Clock className="w-5 h-5 text-[#DC0A0A] shrink-0" />
               <span>{COMPANY_INFO.workingHours}</span>
             </div>
           </div>
@@ -648,13 +706,24 @@ export const ContactView: React.FC = () => {
             </h2>
             <div className="space-y-2">
               {CONSULTANTS.map((c) => (
-                <div key={c.id} className="flex items-center justify-between text-xs py-1 border-b border-slate-100 last:border-b-0">
-                  <span>
+                <div key={c.id} className="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-slate-100 last:border-b-0">
+                  <span className="min-w-0 truncate">
                     <strong>{c.name}</strong> — {c.role}
                   </span>
-                  <a href={`tel:${c.zalo}`} className="font-mono-tech font-bold text-[#D7150E] hover:underline">
-                    {c.phone}
-                  </a>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a href={`tel:${c.zalo}`} className="font-mono-tech font-bold text-[#DC0A0A] hover:underline">
+                      {c.phone}
+                    </a>
+                    <a
+                      href={`https://zalo.me/${c.zalo}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Nhắn Zalo ${c.name} (${c.phone})`}
+                      className="px-2 py-0.5 rounded bg-[#0068FF] hover:bg-[#0055D4] text-white text-[11px] font-bold inline-flex items-center transition-colors cursor-pointer"
+                    >
+                      Zalo
+                    </a>
+                  </div>
                 </div>
               ))}
             </div>
@@ -677,7 +746,7 @@ export const ContactView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSent(false)}
-                className="text-xs font-bold text-[#D7150E] underline cursor-pointer"
+                className="text-xs font-bold text-[#DC0A0A] underline cursor-pointer"
               >
                 Gửi tin nhắn khác
               </button>
@@ -693,9 +762,9 @@ export const ContactView: React.FC = () => {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                 />
-                {errors.name && <p className="text-xs text-[#D7150E] mt-1">{errors.name}</p>}
+                {errors.name && <p className="text-xs text-[#DC0A0A] mt-1">{errors.name}</p>}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -707,9 +776,9 @@ export const ContactView: React.FC = () => {
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                   />
-                  {errors.phone && <p className="text-xs text-[#D7150E] mt-1">{errors.phone}</p>}
+                  {errors.phone && <p className="text-xs text-[#DC0A0A] mt-1">{errors.phone}</p>}
                 </div>
                 <div>
                   <label htmlFor="ct-email" className="block text-xs font-bold text-slate-700 mb-1">
@@ -720,9 +789,9 @@ export const ContactView: React.FC = () => {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                    className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                   />
-                  {errors.email && <p className="text-xs text-[#D7150E] mt-1">{errors.email}</p>}
+                  {errors.email && <p className="text-xs text-[#DC0A0A] mt-1">{errors.email}</p>}
                 </div>
               </div>
               <div>
@@ -734,13 +803,13 @@ export const ContactView: React.FC = () => {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#D7150E]"
+                  className="w-full px-3 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-[#DC0A0A]"
                 />
-                {errors.message && <p className="text-xs text-[#D7150E] mt-1">{errors.message}</p>}
+                {errors.message && <p className="text-xs text-[#DC0A0A] mt-1">{errors.message}</p>}
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-lg bg-[#D7150E] hover:bg-[#950C07] text-white text-sm font-bold cursor-pointer"
+                className="w-full py-2.5 rounded-lg bg-[#DC0A0A] hover:bg-[#8F0007] text-white text-sm font-bold cursor-pointer"
               >
                 Gửi yêu cầu tư vấn
               </button>

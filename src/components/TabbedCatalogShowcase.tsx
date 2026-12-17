@@ -96,10 +96,10 @@ export const TabbedCatalogShowcase: React.FC<TabbedCatalogShowcaseProps> = ({
       {/* Clean Editorial Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 md:mb-6">
         <div>
-          <div className="text-xs font-bold text-[#D7150E] mb-1">
+          <div className="text-xs font-extrabold uppercase tracking-wide text-[#DC0A0A] mb-1">
             Kho hàng sẵn có · Giá cập nhật mỗi ngày
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B0C0E] tracking-tight">
             Thiết bị hạ tầng bán chạy nhất
           </h2>
         </div>
@@ -112,7 +112,7 @@ export const TabbedCatalogShowcase: React.FC<TabbedCatalogShowcaseProps> = ({
             id="home-sort-select"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortOption)}
-            className="h-9 px-3 rounded-lg border border-zinc-200 bg-white text-xs font-semibold text-zinc-700 focus:outline-none focus:border-[#D7150E] cursor-pointer"
+            className="h-9 px-3 rounded-lg border border-[#DCE0E8] bg-white text-xs font-semibold text-[#0B0C0E] focus:outline-none focus:border-[#DC0A0A] cursor-pointer"
           >
             <option value="popular">Sắp xếp: Nổi bật</option>
             <option value="bestselling">Bán chạy nhất</option>
@@ -129,7 +129,7 @@ export const TabbedCatalogShowcase: React.FC<TabbedCatalogShowcaseProps> = ({
                   : { type: 'catalog', title: 'Tất cả sản phẩm' }
               )
             }
-            className="h-9 px-4 rounded-lg border border-zinc-300 bg-white hover:border-[#D7150E] hover:text-[#D7150E] text-xs font-bold text-zinc-800 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+            className="h-9 px-4 rounded-lg border border-[#0B0C0E]/20 bg-white hover:border-[#DC0A0A] hover:text-[#DC0A0A] hover:bg-[#FFF5F5] text-xs font-bold text-[#0B0C0E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
           >
             <span>Xem tất cả ({PRODUCTS.length})</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -144,11 +144,15 @@ export const TabbedCatalogShowcase: React.FC<TabbedCatalogShowcaseProps> = ({
           aria-label="Chuyển nhanh danh mục trên di động"
           className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1"
         >
-          {mobileCategoryShelves.map((shelf) => (
+          {mobileCategoryShelves.map((shelf, idx) => (
             <a
               key={shelf.id}
               href={`#mobile-shelf-${shelf.id}`}
-              className="px-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 hover:border-[#D7150E] hover:text-[#D7150E] whitespace-nowrap shrink-0"
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
+                idx === 0
+                  ? 'hlt-brand-gradient text-white shadow-xs'
+                  : 'bg-white border border-[#DCE0E8] text-[#0B0C0E] hover:border-[#DC0A0A] hover:text-[#DC0A0A]'
+              }`}
             >
               {shelf.label}
             </a>
@@ -164,8 +168,8 @@ export const TabbedCatalogShowcase: React.FC<TabbedCatalogShowcaseProps> = ({
           >
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="w-1 h-4 rounded-full bg-[#D7150E] shrink-0" aria-hidden="true" />
-                <h3 className="font-display text-base font-extrabold text-zinc-950 truncate">
+                <span className="w-1.5 h-4 rounded-full bg-[#DC0A0A] shrink-0" aria-hidden="true" />
+                <h3 className="font-display text-base font-extrabold text-[#0B0C0E] truncate">
                   {shelf.label}
                 </h3>
                 <span className="text-[11px] font-semibold text-zinc-400 tabular-nums shrink-0">
@@ -182,22 +186,23 @@ export const TabbedCatalogShowcase: React.FC<TabbedCatalogShowcaseProps> = ({
                       : { type: 'catalog', title: shelf.label }
                   )
                 }
-                className="text-xs font-bold text-[#D7150E] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                className="text-xs font-bold text-[#DC0A0A] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Xem thêm</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="flex flex-row gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-2">
+            <div className="flex flex-row gap-2.5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2">
               {shelf.items.map((product) => (
                 <div
                   key={`${shelf.id}-${product.id}`}
-                  className="w-[74vw] max-w-[268px] shrink-0 snap-start"
+                  className="w-[calc((100%-10px)/2)] shrink-0 snap-start"
                 >
                   <ProductCard
                     product={product}
                     isCompared={compareIds.includes(product.id)}
+                    compactMobile
                     onSelect={(id) => onNavigate({ type: 'product', productId: id })}
                     onToggleCompare={onToggleCompare}
                     onAddToCart={onAddToCart}
@@ -216,7 +221,7 @@ export const TabbedCatalogShowcase: React.FC<TabbedCatalogShowcaseProps> = ({
         <div
           role="tablist"
           aria-label="Lọc nhanh theo nhóm sản phẩm"
-          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-6 border-b border-zinc-200"
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 mb-6 border-b border-[#DCE0E8]"
         >
           {SHOWCASE_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -227,10 +232,10 @@ export const TabbedCatalogShowcase: React.FC<TabbedCatalogShowcaseProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#0B0F17] text-white shadow-xs'
-                    : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
+                    ? 'hlt-brand-gradient text-white shadow-sm shadow-red-600/20'
+                    : 'text-zinc-700 hover:text-[#DC0A0A] hover:bg-white'
                 }`}
               >
                 {tab.label}

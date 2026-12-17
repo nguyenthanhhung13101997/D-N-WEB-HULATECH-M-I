@@ -46,7 +46,7 @@ export const CategoryQuickStrip: React.FC<CategoryQuickStripProps> = ({ onNaviga
   return (
     <section
       aria-label="Khám phá nhanh danh mục thiết bị"
-      className="bg-white border-b border-zinc-200/80"
+      className="bg-white border-b border-[#E2E5EB]"
     >
       <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-4 md:py-5">
         <nav
@@ -60,12 +60,12 @@ export const CategoryQuickStrip: React.FC<CategoryQuickStripProps> = ({ onNaviga
                 key={cat.id}
                 type="button"
                 onClick={() => onNavigate({ type: 'catalog', categoryId: cat.id })}
-                className="group min-w-[116px] sm:min-w-[128px] lg:min-w-0 shrink-0 snap-start flex flex-col items-center text-center p-3 rounded-xl bg-zinc-50/90 hover:bg-[#FEF2F2] border border-zinc-200/80 hover:border-[#D7150E]/40 transition-all cursor-pointer"
+                className="group min-w-[116px] sm:min-w-[128px] lg:min-w-0 shrink-0 snap-start flex flex-col items-center text-center p-3 rounded-xl bg-[#F8F9FB] hover:bg-white border border-[#E6E9F0] hover:border-[#DC0A0A] hover:shadow-sm transition-all cursor-pointer"
               >
-                <span className="w-10 h-10 rounded-lg bg-white border border-zinc-200/90 group-hover:border-[#D7150E]/30 group-hover:bg-[#D7150E] text-zinc-700 group-hover:text-white flex items-center justify-center shadow-2xs transition-colors">
+                <span className="w-10 h-10 rounded-lg bg-[#FFF0F0] group-hover:bg-[#DC0A0A] text-[#DC0A0A] group-hover:text-white flex items-center justify-center transition-colors">
                   <Icon className="w-5 h-5" />
                 </span>
-                <span className="mt-2 text-xs font-bold text-zinc-900 group-hover:text-[#D7150E] leading-tight line-clamp-1 transition-colors">
+                <span className="mt-2 text-xs font-bold text-[#0B0C0E] group-hover:text-[#DC0A0A] leading-tight line-clamp-1 transition-colors">
                   {cat.shortName}
                 </span>
                 <span className="mt-0.5 text-[11px] font-medium text-zinc-500 tabular-nums">

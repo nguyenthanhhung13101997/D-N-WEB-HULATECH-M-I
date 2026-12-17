@@ -74,14 +74,14 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
                 onClick={() => onSelectCategory(cat.id)}
                 className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 text-left text-[13.5px] font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-[#FEF2F2] text-[#D7150E]'
-                    : 'text-slate-700 hover:bg-[#FEF2F2] hover:text-[#D7150E]'
+                    ? 'bg-[#FFF1F1] text-[#DC0A0A]'
+                    : 'text-slate-700 hover:bg-[#FFF1F1] hover:text-[#DC0A0A]'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   <span
                     className={`shrink-0 ${
-                      isActive ? 'text-[#D7150E]' : 'text-slate-400'
+                      isActive ? 'text-[#DC0A0A]' : 'text-slate-400'
                     }`}
                   >
                     {getCategoryIcon(cat.iconKey, 'w-4 h-4')}
@@ -90,7 +90,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
                 </span>
                 <ChevronRight
                   className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                    isActive ? 'text-[#D7150E] translate-x-0.5' : 'text-slate-400'
+                    isActive ? 'text-[#DC0A0A] translate-x-0.5' : 'text-slate-400'
                   }`}
                 />
               </button>
@@ -101,7 +101,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
         <button
           type="button"
           onClick={onViewAll}
-          className="w-full flex items-center justify-between px-3.5 py-2.5 text-[13.5px] font-semibold text-[#D7150E] hover:bg-[#FEF2F2] transition-colors rounded-b-lg cursor-pointer"
+          className="w-full flex items-center justify-between px-3.5 py-2.5 text-[13.5px] font-semibold text-[#DC0A0A] hover:bg-[#FFF1F1] transition-colors rounded-b-lg cursor-pointer"
         >
           <span>Xem tất cả sản phẩm</span>
           <ArrowRight className="w-4 h-4" />
@@ -117,7 +117,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
           <div className="bg-white border border-slate-200 rounded-lg shadow-xl p-5 min-h-[380px] flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-                <div className="flex items-center gap-2 text-[#D7150E]">
+                <div className="flex items-center gap-2 text-[#DC0A0A]">
                   {getCategoryIcon(hoveredCat.iconKey, 'w-5 h-5')}
                   <h3 className="text-base font-bold text-slate-900">{hoveredCat.name}</h3>
                 </div>
@@ -127,7 +127,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
                     onSelectCategory(hoveredCat.id);
                     setHoveredCat(null);
                   }}
-                  className="text-xs font-semibold text-[#D7150E] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#DC0A0A] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   Xem toàn bộ <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -147,7 +147,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
                             onSelectCategory(hoveredCat.id, sub.id);
                             setHoveredCat(null);
                           }}
-                          className="text-sm text-slate-700 hover:text-[#D7150E] font-medium text-left transition-colors cursor-pointer"
+                          className="text-sm text-slate-700 hover:text-[#DC0A0A] font-medium text-left transition-colors cursor-pointer"
                         >
                           {sub.name}
                         </button>
@@ -169,7 +169,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
                           onSelectCategory(hoveredCat.id, undefined, brand);
                           setHoveredCat(null);
                         }}
-                        className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md hover:border-[#D7150E] hover:text-[#D7150E] hover:bg-[#FEF2F2] transition-colors cursor-pointer"
+                        className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-md hover:border-[#DC0A0A] hover:text-[#DC0A0A] hover:bg-[#FFF1F1] transition-colors cursor-pointer"
                       >
                         {brand}
                       </button>
@@ -181,7 +181,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
 
             <div className="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
               <span>Đầy đủ chứng chỉ CO/CQ, xuất hóa đơn VAT dự án</span>
-              <span className="font-semibold text-[#D7150E]">Giao hỏa tốc 2-3h Hà Nội</span>
+              <span className="font-semibold text-[#DC0A0A]">Giao hỏa tốc 2-3h Hà Nội</span>
             </div>
           </div>
         </div>

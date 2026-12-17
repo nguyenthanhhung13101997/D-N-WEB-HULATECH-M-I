@@ -145,8 +145,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="w-full sticky top-0 z-40">
-      {/* Primary Modern Single-Row Header */}
-      <div className="bg-white/95 backdrop-blur-md border-b border-zinc-200/90 shadow-xs">
+      {/* Primary Single-Row Brand Header with Official Signal Red Crest (No top promo bar) */}
+      <div className="bg-white/95 backdrop-blur-md border-t-[3px] border-t-[#DC0A0A] border-b border-[#E2E5EB] shadow-xs">
         <div className="max-w-[1280px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-3 md:gap-4 lg:gap-5">
           {/* Zone 1: Brand + Category Trigger */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
@@ -154,7 +154,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Mở menu danh mục"
-              className="lg:hidden p-2 -ml-1 rounded-lg text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+              className="lg:hidden p-2 -ml-1 rounded-lg text-[#0B0C0E] hover:bg-[#FFF1F1] hover:text-[#DC0A0A] cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -175,13 +175,13 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setMegaMenuOpen((prev) => !prev)}
                 aria-expanded={megaMenuOpen}
                 aria-label="Danh mục sản phẩm"
-                className={`h-9 px-3 lg:px-3.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 lg:gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`h-9 px-3 lg:px-3.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 lg:gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   megaMenuOpen
-                    ? 'bg-[#0B0F17] border-[#0B0F17] text-white'
-                    : 'bg-zinc-50 border-zinc-200 text-zinc-800 hover:border-zinc-400 hover:bg-white'
+                    ? 'bg-[#0B0C0E] border-[#0B0C0E] text-white'
+                    : 'bg-[#F5F6F8] border-[#E2E5EB] text-[#0B0C0E] hover:border-[#DC0A0A] hover:text-[#DC0A0A] hover:bg-[#FFF5F5]'
                 }`}
               >
-                <LayoutGrid className="w-3.5 h-3.5 text-[#D7150E]" />
+                <LayoutGrid className={`w-3.5 h-3.5 ${megaMenuOpen ? 'text-[#FF3B3B]' : 'text-[#DC0A0A]'}`} />
                 <span>Danh mục</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${megaMenuOpen ? 'rotate-180' : ''}`} />
               </button>
@@ -205,10 +205,10 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Zone 2: Modern Unified Command Search + Instant Quick-Add Suggestions */}
-          <div ref={searchContainerRef} className="relative flex-1 max-w-[420px] hidden md:block">
+          <div ref={searchContainerRef} className="relative flex-1 min-w-0 max-w-[420px] hidden md:block">
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-center h-10 bg-zinc-50 border border-zinc-200 rounded-lg focus-within:bg-white focus-within:border-[#D7150E] focus-within:ring-2 focus-within:ring-[#D7150E]/15 transition-all"
+              className="flex items-center h-10 bg-[#F5F6F8] border border-[#E2E5EB] rounded-lg focus-within:bg-white focus-within:border-[#DC0A0A] focus-within:ring-2 focus-within:ring-[#DC0A0A]/15 transition-all"
             >
               <label htmlFor="header-search-scope" className="sr-only">
                 Loại nội dung tìm kiếm
@@ -217,7 +217,7 @@ export const Header: React.FC<HeaderProps> = ({
                 id="header-search-scope"
                 value={searchScope}
                 onChange={(e) => setSearchScope(e.target.value as SearchScope)}
-                className="h-full pl-3 pr-1.5 bg-transparent text-xs font-semibold text-zinc-600 border-r border-zinc-200 focus:outline-none cursor-pointer shrink-0"
+                className="hidden lg:block h-full pl-3 pr-1.5 bg-transparent text-xs font-semibold text-zinc-600 border-r border-[#E2E5EB] focus:outline-none cursor-pointer shrink-0"
               >
                 <option value="products">Sản phẩm</option>
                 <option value="articles">Bài viết</option>
@@ -239,12 +239,12 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'Tìm cáp Cat6, Tủ Rack, Switch PoE, mã SP...'
                     : 'Tìm bài viết kỹ thuật, hướng dẫn...'
                 }
-                className="flex-1 min-w-0 h-full px-3 text-sm bg-transparent text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
+                className="flex-1 min-w-0 h-full px-3 text-sm bg-transparent text-[#0B0C0E] placeholder:text-zinc-400 focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Tìm kiếm"
-                className="h-8 px-3 mr-1 rounded-md bg-[#0B0F17] hover:bg-[#D7150E] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-8 px-3 mr-1 rounded-md bg-[#0B0C0E] hover:bg-[#DC0A0A] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>Tìm</span>
@@ -284,7 +284,7 @@ export const Header: React.FC<HeaderProps> = ({
                               <div className="flex items-center gap-2 mt-0.5 text-[11px]">
                                 <span className="font-mono-tech text-zinc-400">{prod.sku}</span>
                                 <span className="text-zinc-300">·</span>
-                                <span className="font-bold text-[#D7150E] tabular-nums">
+                                <span className="font-bold text-[#DC0A0A] tabular-nums">
                                   {formatVnd(prod.price)}
                                 </span>
                               </div>
@@ -298,7 +298,7 @@ export const Header: React.FC<HeaderProps> = ({
                                 setSearchFocused(false);
                               }}
                               aria-label={`Thêm nhanh ${prod.name} vào giỏ`}
-                              className="px-2.5 py-1.5 rounded-md bg-zinc-100 hover:bg-[#D7150E] text-zinc-700 hover:text-white text-[11px] font-semibold inline-flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-md bg-[#F5F6F8] hover:bg-[#DC0A0A] text-[#0B0C0E] hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors shrink-0 cursor-pointer"
                             >
                               <Plus className="w-3 h-3" />
                               <span>Giỏ</span>
@@ -309,7 +309,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <button
                         type="button"
                         onClick={handleSearchSubmit}
-                        className="w-full py-2.5 text-center text-xs font-semibold text-[#D7150E] bg-zinc-50 hover:bg-[#FEF2F2] cursor-pointer"
+                        className="w-full py-2.5 text-center text-xs font-bold text-[#DC0A0A] bg-[#F5F6F8] hover:bg-[#FFF1F1] cursor-pointer"
                       >
                         Xem tất cả kết quả cho &ldquo;{searchText}&rdquo; →
                       </button>
@@ -362,10 +362,10 @@ export const Header: React.FC<HeaderProps> = ({
                     key={item.label}
                     type="button"
                     onClick={() => onNavigate(item.view)}
-                    className={`text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer pb-0.5 ${
+                    className={`text-[13px] xl:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer pb-0.5 ${
                       active
-                        ? 'text-[#D7150E] border-b-2 border-[#D7150E] font-semibold'
-                        : 'text-zinc-600 hover:text-zinc-950'
+                        ? 'text-[#DC0A0A] border-b-2 border-[#DC0A0A] font-bold'
+                        : 'text-zinc-700 hover:text-[#DC0A0A]'
                     }`}
                   >
                     {item.label}
@@ -379,7 +379,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
               aria-label={mobileSearchOpen ? 'Đóng thanh tìm kiếm' : 'Mở tìm kiếm nhanh'}
               aria-expanded={mobileSearchOpen}
-              className="md:hidden h-10 w-10 rounded-lg border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 flex items-center justify-center shrink-0 cursor-pointer"
+              className="md:hidden h-10 w-10 rounded-lg border border-[#E2E5EB] bg-[#F5F6F8] hover:bg-[#FFF1F1] hover:border-[#DC0A0A] hover:text-[#DC0A0A] text-[#0B0C0E] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
             >
               {mobileSearchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
             </button>
@@ -388,12 +388,12 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onOpenCart}
               aria-label={`Giỏ hàng ${cartCount} sản phẩm`}
-              className="h-10 px-3 sm:px-3.5 rounded-lg bg-[#D7150E] hover:bg-[#A80F0A] text-white flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+              className="h-10 px-3 sm:px-3.5 rounded-lg hlt-brand-gradient text-white flex items-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm shadow-red-600/20"
             >
               <div className="relative">
                 <ShoppingBag className="w-4 h-4" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-2 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#0B0F17] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-2 -right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#0B0C0E] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                     {cartCount}
                   </span>
                 )}
@@ -407,10 +407,10 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Mobile Expandable Instant Search Panel (< md) */}
         {mobileSearchOpen && (
-          <div className="md:hidden border-t border-zinc-200 bg-white px-4 py-3 shadow-lg">
+          <div className="md:hidden border-t border-[#E2E5EB] bg-white px-4 py-3 shadow-lg">
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-center h-10 bg-zinc-50 border border-zinc-300 rounded-lg focus-within:bg-white focus-within:border-[#D7150E] overflow-hidden"
+              className="flex items-center h-10 bg-[#F5F6F8] border border-zinc-300 rounded-lg focus-within:bg-white focus-within:border-[#DC0A0A] overflow-hidden"
             >
               <label htmlFor="mobile-instant-search" className="sr-only">
                 Tìm kiếm sản phẩm trên di động
@@ -422,12 +422,12 @@ export const Header: React.FC<HeaderProps> = ({
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Tìm cáp Cat6, Tủ Rack, Switch PoE..."
-                className="flex-1 min-w-0 h-full px-3 text-sm bg-transparent text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
+                className="flex-1 min-w-0 h-full px-3 text-sm bg-transparent text-[#0B0C0E] placeholder:text-zinc-400 focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Tìm kiếm ngay"
-                className="h-full px-3.5 bg-[#D7150E] text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                className="h-full px-3.5 hlt-brand-gradient text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>Tìm</span>
@@ -453,7 +453,7 @@ export const Header: React.FC<HeaderProps> = ({
                         <div className="text-xs font-semibold text-zinc-900 line-clamp-1">
                           {prod.name}
                         </div>
-                        <div className="text-[11px] font-bold text-[#D7150E] tabular-nums">
+                        <div className="text-[11px] font-bold text-[#DC0A0A] tabular-nums">
                           {formatVnd(prod.price)}
                         </div>
                       </div>
@@ -465,7 +465,7 @@ export const Header: React.FC<HeaderProps> = ({
                           onQuickAdd(prod.id);
                           setMobileSearchOpen(false);
                         }}
-                        className="px-2.5 py-1.5 rounded-md bg-zinc-100 hover:bg-[#D7150E] text-zinc-700 hover:text-white text-[11px] font-bold shrink-0 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-md bg-zinc-100 hover:bg-[#DC0A0A] text-zinc-700 hover:text-white text-[11px] font-bold shrink-0 cursor-pointer"
                       >
                         + Giỏ
                       </button>
@@ -487,8 +487,8 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label="Menu điều hướng di động"
         >
           <div className="fixed inset-0 bg-black/55" onClick={() => setMobileMenuOpen(false)} />
-          <div className="relative z-10 w-[86%] max-w-[340px] bg-white h-full flex flex-col shadow-2xl">
-            <div className="px-4 py-3.5 border-b border-zinc-200 flex items-center justify-between">
+          <div className="relative z-10 w-[86%] max-w-[340px] bg-white h-full flex flex-col shadow-2xl border-t-[3px] border-t-[#DC0A0A]">
+            <div className="px-4 py-3.5 border-b border-[#E2E5EB] flex items-center justify-between">
               <HulatechLogo compact />
               <button
                 type="button"
@@ -506,7 +506,7 @@ export const Header: React.FC<HeaderProps> = ({
                   handleSearchSubmit(e);
                   setMobileMenuOpen(false);
                 }}
-                className="flex items-center border border-zinc-300 rounded-lg overflow-hidden"
+                className="flex items-center border border-zinc-300 rounded-lg overflow-hidden focus-within:border-[#DC0A0A]"
               >
                 <input
                   type="search"
@@ -518,7 +518,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="submit"
                   aria-label="Tìm kiếm di động"
-                  className="px-3.5 py-2.5 bg-[#D7150E] text-white"
+                  className="px-3.5 py-2.5 hlt-brand-gradient text-white"
                 >
                   <Search className="w-4 h-4" />
                 </button>
@@ -537,7 +537,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setMobileMenuOpen(false);
                         onNavigate({ type: 'catalog', categoryId: cat.id });
                       }}
-                      className="w-full py-2.5 px-3 rounded-lg text-left text-sm font-medium text-zinc-800 hover:bg-[#FEF2F2] hover:text-[#D7150E] flex items-center justify-between"
+                      className="w-full py-2.5 px-3 rounded-lg text-left text-sm font-medium text-[#0B0C0E] hover:bg-[#FFF1F1] hover:text-[#DC0A0A] flex items-center justify-between"
                     >
                       <span>{cat.name}</span>
                       <ArrowRight className="w-3.5 h-3.5 text-zinc-400" />
@@ -546,7 +546,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
               </div>
 
-              <div className="border-t border-zinc-200 pt-4 space-y-1">
+              <div className="border-t border-[#E2E5EB] pt-4 space-y-1">
                 {NAV_LINKS.map((item) => (
                   <button
                     key={item.label}
@@ -555,7 +555,7 @@ export const Header: React.FC<HeaderProps> = ({
                       setMobileMenuOpen(false);
                       onNavigate(item.view);
                     }}
-                    className="w-full py-2 px-3 rounded-lg text-left text-sm font-semibold text-zinc-800 hover:bg-zinc-100"
+                    className="w-full py-2 px-3 rounded-lg text-left text-sm font-semibold text-[#0B0C0E] hover:bg-[#F5F6F8]"
                   >
                     {item.label}
                   </button>
@@ -566,30 +566,30 @@ export const Header: React.FC<HeaderProps> = ({
                     setMobileMenuOpen(false);
                     onNavigate({ type: 'about' });
                   }}
-                  className="w-full py-2 px-3 rounded-lg text-left text-sm font-semibold text-zinc-800 hover:bg-zinc-100"
+                  className="w-full py-2 px-3 rounded-lg text-left text-sm font-semibold text-[#0B0C0E] hover:bg-[#F5F6F8]"
                 >
                   Về Hulatech Thịnh Phát
                 </button>
               </div>
             </div>
 
-            <div className="p-4 bg-zinc-50 border-t border-zinc-200 space-y-2.5">
+            <div className="p-4 bg-[#F5F6F8] border-t border-[#E2E5EB] space-y-2.5">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenQuote();
                 }}
-                className="w-full py-2.5 rounded-lg bg-[#D7150E] text-white text-sm font-bold flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-lg hlt-brand-gradient text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm"
               >
                 <FileText className="w-4 h-4" />
                 <span>Nhận báo giá dự án (15 phút)</span>
               </button>
               <a
                 href={`tel:${COMPANY_INFO.hotlineRaw}`}
-                className="w-full py-2.5 rounded-lg bg-white border border-zinc-300 text-zinc-900 text-sm font-bold flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-lg bg-white border border-zinc-300 text-[#0B0C0E] text-sm font-bold flex items-center justify-center gap-2"
               >
-                <Phone className="w-4 h-4 text-[#D7150E]" />
+                <Phone className="w-4 h-4 text-[#DC0A0A]" />
                 <span>Hotline: {COMPANY_INFO.hotline}</span>
               </a>
             </div>
