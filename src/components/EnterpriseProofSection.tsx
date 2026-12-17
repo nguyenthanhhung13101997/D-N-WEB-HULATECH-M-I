@@ -46,17 +46,17 @@ export const EnterpriseProofSection: React.FC<EnterpriseProofSectionProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-5">
         {CUSTOMER_TESTIMONIALS.map((item) => (
           <article
             key={item.id}
-            className="bg-white border border-zinc-200 rounded-xl p-6 flex flex-col justify-between gap-5"
+            className="w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start bg-white border border-zinc-200 rounded-2xl p-5 lg:p-6 flex flex-col justify-between gap-5 shadow-2xs"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <Quote className="w-6 h-6 text-[#D7150E]/30" />
-                <span className="text-xs font-bold text-emerald-700 inline-flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <Quote className="w-6 h-6 text-[#D7150E]/30 shrink-0" />
+                <span className="text-xs font-bold text-emerald-700 inline-flex items-center gap-1 text-right">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   {item.outcomeMetric}
                 </span>
               </div>

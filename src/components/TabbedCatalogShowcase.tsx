@@ -239,7 +239,7 @@ export const TabbedCatalogShowcase: React.FC<TabbedCatalogShowcaseProps> = ({
           })}
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5">
           {visibleProducts.map((product) => (
             <ProductCard
               key={product.id}

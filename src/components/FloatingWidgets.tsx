@@ -51,7 +51,7 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
     <>
       {/* Bottom-Left: "Đã xem (N)" Recently Viewed Widget (Exact VTX UX) */}
       {recentProducts.length > 0 && (
-        <div className={`hidden sm:block fixed left-4 ${bottomOffset} z-30 transition-all`}>
+        <div className={`hidden xl:block fixed left-4 ${bottomOffset} z-30 transition-all`}>
           {recentOpen && (
             <div className="mb-2.5 w-80 bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden">
               <div className="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between">
@@ -111,10 +111,10 @@ export const FloatingWidgets: React.FC<FloatingWidgetsProps> = ({
         </div>
       )}
 
-      {/* Bottom-Right: Quick Contact Channels Stack */}
+      {/* Bottom-Right: Quick Contact Channels Stack (Wide Desktop xl+ only; zero overlap on Tablet/Mobile) */}
       <aside
         aria-label="Liên hệ nhanh"
-        className={`fixed right-2.5 sm:right-4 ${bottomOffset} z-30 flex flex-col items-end gap-2 sm:gap-2.5 transition-all`}
+        className={`hidden xl:flex fixed right-4 ${bottomOffset} z-30 flex-col items-end gap-2.5 transition-all`}
       >
         {activeContactPanel && (
           <div className="w-72 bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden mb-1">

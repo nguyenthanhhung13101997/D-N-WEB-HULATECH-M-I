@@ -32,11 +32,16 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
   onPlayVideo,
 }) => {
   return (
-    <div className="max-w-[1280px] mx-auto px-4 lg:px-6 space-y-8 mb-10">
+    <div className="max-w-[1280px] mx-auto px-4 lg:px-6 space-y-8 mb-12">
       {/* Tin tức trong ngày */}
-      <section className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs">
-        <div className="flex items-center justify-between gap-4 pb-3.5 mb-4 border-b border-slate-200">
-          <h2 className="text-lg font-extrabold text-slate-900">Tin tức trong ngày</h2>
+      <section className="bg-white border border-zinc-200 rounded-2xl p-5 lg:p-6 shadow-xs overflow-hidden">
+        <div className="flex items-center justify-between gap-4 pb-3.5 mb-5 border-b border-zinc-200">
+          <div>
+            <div className="text-[11px] font-bold text-[#D7150E] mb-0.5">Kiến thức hạ tầng &amp; ELV</div>
+            <h2 className="font-display text-lg sm:text-xl font-extrabold text-zinc-950">
+              Tin tức &amp; Tư vấn kỹ thuật
+            </h2>
+          </div>
           <button
             type="button"
             onClick={() => onNavigate({ type: 'news' })}
@@ -47,13 +52,16 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-5 px-5 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
           {ARTICLES.slice(0, 4).map((art) => (
-            <article key={art.id} className="group flex flex-col">
+            <article
+              key={art.id}
+              className="group w-[76vw] max-w-[275px] sm:w-auto sm:max-w-none shrink-0 snap-start flex flex-col"
+            >
               <button
                 type="button"
                 onClick={() => onNavigate({ type: 'news', articleId: art.id })}
-                className="aspect-[16/10] rounded-lg overflow-hidden border border-slate-200 bg-slate-50 mb-3 cursor-pointer"
+                className="aspect-[16/10] rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 mb-3 cursor-pointer"
               >
                 <ProductVisual
                   variant={art.coverVariant}
@@ -61,12 +69,12 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </button>
-              <div className="text-[11px] text-slate-500 mb-1">
-                <span>{art.category}</span>
+              <div className="text-[11px] text-zinc-500 mb-1">
+                <span className="font-semibold text-zinc-700">{art.category}</span>
                 <span className="mx-1.5" aria-hidden="true">·</span>
                 <time>{art.date}</time>
               </div>
-              <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#D7150E] transition-colors">
+              <h3 className="text-sm font-bold text-zinc-900 leading-snug line-clamp-2 group-hover:text-[#D7150E] transition-colors">
                 <button
                   type="button"
                   onClick={() => onNavigate({ type: 'news', articleId: art.id })}
@@ -75,7 +83,7 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
                   {art.title}
                 </button>
               </h3>
-              <p className="mt-1.5 text-xs text-slate-500 line-clamp-2 leading-relaxed">
+              <p className="mt-1.5 text-xs text-zinc-500 line-clamp-2 leading-relaxed">
                 {art.excerpt}
               </p>
             </article>
@@ -84,9 +92,14 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
       </section>
 
       {/* Video mới nhất */}
-      <section className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs">
-        <div className="flex items-center justify-between gap-4 pb-3.5 mb-4 border-b border-slate-200">
-          <h2 className="text-lg font-extrabold text-slate-900">Video Review mới nhất</h2>
+      <section className="bg-white border border-zinc-200 rounded-2xl p-5 lg:p-6 shadow-xs overflow-hidden">
+        <div className="flex items-center justify-between gap-4 pb-3.5 mb-5 border-b border-zinc-200">
+          <div>
+            <div className="text-[11px] font-bold text-[#D7150E] mb-0.5">Đánh giá thực tế tại kho</div>
+            <h2 className="font-display text-lg sm:text-xl font-extrabold text-zinc-950">
+              Video Review mới nhất
+            </h2>
+          </div>
           <button
             type="button"
             onClick={() => onNavigate({ type: 'videos' })}
@@ -97,15 +110,18 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-5 px-5 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
           {VIDEOS.map((vid) => (
-            <article key={vid.id} className="group">
+            <article
+              key={vid.id}
+              className="group w-[76vw] max-w-[275px] sm:w-auto sm:max-w-none shrink-0 snap-start"
+            >
               <button
                 type="button"
                 onClick={() => onPlayVideo(vid)}
                 className="w-full text-left cursor-pointer"
               >
-                <div className="relative aspect-[16/10] rounded-lg overflow-hidden bg-slate-900 border border-slate-200 mb-2.5">
+                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-zinc-900 border border-zinc-200 mb-2.5">
                   <ProductVisual
                     variant={vid.coverVariant}
                     alt={vid.title}
@@ -124,10 +140,10 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
                     </span>
                   </div>
                 </div>
-                <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#D7150E] transition-colors">
+                <h3 className="text-sm font-bold text-zinc-900 leading-snug line-clamp-2 group-hover:text-[#D7150E] transition-colors">
                   {vid.title}
                 </h3>
-                <div className="mt-1 text-[11px] text-slate-500">
+                <div className="mt-1 text-[11px] text-zinc-500">
                   {vid.date} · {vid.views} lượt xem
                 </div>
               </button>
@@ -136,9 +152,9 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
         </div>
       </section>
 
-      {/* Partner Brand Strip (From hulatech.vn "Phân phối sản phẩm của các thương hiệu") */}
-      <section className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs">
-        <h2 className="text-center text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-4">
+      {/* Partner Brand Strip */}
+      <section className="bg-white border border-zinc-200 rounded-2xl p-5 lg:p-6 shadow-xs">
+        <h2 className="text-center font-display text-xs sm:text-sm font-extrabold text-zinc-900 uppercase tracking-wider mb-4">
           Phân phối chính hãng sản phẩm của các thương hiệu hàng đầu
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
@@ -147,7 +163,7 @@ export const HomeMediaSections: React.FC<HomeMediaSectionsProps> = ({
               key={brand}
               type="button"
               onClick={() => onNavigate({ type: 'catalog', brand })}
-              className="py-3 px-2 rounded-md border border-slate-200 bg-slate-50 hover:bg-[#FEF2F2] hover:border-[#D7150E] text-center text-xs font-extrabold tracking-wide text-slate-700 hover:text-[#D7150E] transition-colors cursor-pointer"
+              className="py-3 px-2 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-[#FEF2F2] hover:border-[#D7150E] text-center text-xs font-extrabold tracking-wide text-zinc-700 hover:text-[#D7150E] transition-colors cursor-pointer"
             >
               {brand}
             </button>

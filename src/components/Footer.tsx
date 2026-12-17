@@ -6,7 +6,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  QrCode,
   ShieldCheck,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/catalog';
@@ -19,7 +18,7 @@ interface FooterProps {
   onOpenQuote: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -113,26 +112,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote }) => {
           <p className="text-xs text-slate-600 leading-relaxed">
             {COMPANY_INFO.tagline}. Cam kết 100% sản phẩm chính hãng, đầy đủ CO/CQ, hỗ trợ tư vấn giải pháp và chiết khấu dự án tốt nhất.
           </p>
-
-          {/* Zalo OA Card matching VTX */}
-          <div className="p-3.5 rounded-lg bg-[#FEF2F2] border border-[#D7150E]/20 flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-md bg-white border border-slate-200 flex items-center justify-center text-[#D7150E] shrink-0">
-              <QrCode className="w-8 h-8" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-extrabold text-slate-900">Theo dõi Zalo OA Hulatech</div>
-              <div className="text-[11px] text-slate-600 mt-0.5">
-                Zalo KD: <strong>{COMPANY_INFO.zalo}</strong> · Nhận báo giá nhanh
-              </div>
-              <button
-                type="button"
-                onClick={onOpenQuote}
-                className="mt-1 text-xs font-bold text-[#D7150E] hover:underline cursor-pointer"
-              >
-                Gửi yêu cầu báo giá ngay →
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Col 2: Giới thiệu chung */}

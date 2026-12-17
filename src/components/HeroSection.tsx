@@ -113,11 +113,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="absolute -top-28 right-1/4 w-[520px] h-[520px] rounded-full bg-[#D7150E]/16 blur-[120px] pointer-events-none"
       />
 
-      <div className="relative max-w-[1280px] mx-auto px-4 lg:px-6 py-10 lg:py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+      <div className="relative max-w-[1280px] mx-auto px-4 lg:px-6 py-8 md:py-10 lg:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-6 lg:gap-10 items-stretch">
           {/* Left 7 Columns: Editorial Architectural Value Proposition */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-8">
-            <div className="space-y-5">
+          <div className="md:col-span-7 flex flex-col justify-between gap-7 lg:gap-8">
+            <div className="space-y-4 lg:space-y-5">
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-400">
                 <span className="text-red-400 font-semibold">Hulatech Thịnh Phát</span>
                 <span aria-hidden="true">·</span>
@@ -126,23 +126,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span>Kho sẵn Hà Nội</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold leading-[1.1] tracking-tight text-white text-balance max-w-2xl">
+              <h1 className="font-display text-3xl sm:text-4xl md:text-[34px] lg:text-[46px] font-extrabold leading-[1.1] tracking-tight text-white text-balance max-w-2xl">
                 Hạ tầng mạng chuẩn dự án.{' '}
                 <span className="text-[#F87171]">Báo giá 15 phút</span>, giao hỏa tốc 2 giờ.
               </h1>
 
-              <p className="text-[15px] sm:text-base text-zinc-300 leading-relaxed max-w-xl">
+              <p className="text-[15px] md:text-sm lg:text-base text-zinc-300 leading-relaxed max-w-xl">
                 Cung cấp trọn gói dây cáp mạng lõi đồng, tủ Rack, Switch PoE+ và thiết bị quang chính
                 hãng. Chiết khấu tự động theo số lượng và xuất hóa đơn VAT, chứng từ CO/CQ ngay trong
                 ngày.
               </p>
 
               {/* High-Contrast Dual Conversion CTAs */}
-              <div className="pt-1 flex flex-wrap items-center gap-3.5">
+              <div className="pt-1 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onNavigate({ type: 'catalog', title: 'Top sản phẩm bán chạy' })}
-                  className="px-6 py-3.5 rounded-xl bg-[#D7150E] hover:bg-[#B0100A] text-white text-sm font-bold inline-flex items-center gap-2 transition-all shadow-lg shadow-[#D7150E]/25 whitespace-nowrap cursor-pointer"
+                  className="px-5 lg:px-6 py-3 lg:py-3.5 rounded-xl bg-[#D7150E] hover:bg-[#B0100A] text-white text-sm font-bold inline-flex items-center gap-2 transition-all shadow-lg shadow-[#D7150E]/25 whitespace-nowrap cursor-pointer"
                 >
                   <span>Khám phá thiết bị bán chạy</span>
                   <ArrowRight className="w-4 h-4" />
@@ -150,7 +150,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <button
                   type="button"
                   onClick={onScrollToBundle}
-                  className="px-5 py-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/15 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+                  className="px-4 lg:px-5 py-3 lg:py-3.5 rounded-xl bg-white/8 hover:bg-white/14 border border-white/15 text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-red-400" />
                   <span>Tính dự toán Combo (-8%)</span>
@@ -159,20 +159,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Adjacent Quantitative Proof Strip (4 crisp unboxed columns) */}
-            <div className="pt-6 border-t border-white/12 grid grid-cols-2 sm:grid-cols-4 gap-5">
+            <div className="pt-5 lg:pt-6 border-t border-white/12 grid grid-cols-2 sm:grid-cols-4 gap-4 lg:gap-5">
               {PROOF_METRICS.map((m) => (
                 <div key={m.label}>
-                  <div className="font-display text-xl sm:text-2xl font-extrabold text-white tabular-nums">
+                  <div className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold text-white tabular-nums">
                     {m.value}
                   </div>
-                  <div className="text-xs text-zinc-400 mt-0.5 leading-snug">{m.label}</div>
+                  <div className="text-[11px] lg:text-xs text-zinc-400 mt-0.5 leading-snug">
+                    {m.label}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Right 5 Columns: Interactive CRO Module (Product Spotlight + Inline 15-Min Quote Form) */}
-          <div className="lg:col-span-5 flex flex-col bg-[#131926] border border-white/12 rounded-2xl overflow-hidden shadow-2xl">
+          <div className="md:col-span-5 flex flex-col bg-[#131926] border border-white/12 rounded-2xl overflow-hidden shadow-2xl">
             {/* Segmented Mode Switcher */}
             <div className="p-2 bg-[#0E131E] border-b border-white/10 grid grid-cols-2 gap-1.5">
               <button
@@ -244,13 +246,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     </button>
                   </div>
 
-                  <div className="flex items-baseline justify-between gap-3">
-                    <div>
-                      <span className="font-display text-2xl font-extrabold text-white tabular-nums">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                    <div className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="font-display text-xl lg:text-2xl font-extrabold text-white tabular-nums whitespace-nowrap">
                         {formatVnd(currentProduct.price)}
                       </span>
                       {currentProduct.originalPrice && (
-                        <span className="ml-2 text-xs text-zinc-400 line-through tabular-nums">
+                        <span className="text-xs text-zinc-400 line-through tabular-nums whitespace-nowrap">
                           {formatVnd(currentProduct.originalPrice)}
                         </span>
                       )}

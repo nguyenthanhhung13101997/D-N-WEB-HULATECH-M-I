@@ -122,7 +122,7 @@ export const ProjectBundleSection: React.FC<ProjectBundleSectionProps> = ({
           <div
             role="tablist"
             aria-label="Chọn kịch bản hạ tầng"
-            className="flex flex-wrap gap-1.5 p-1 bg-white/6 rounded-xl border border-white/10 shrink-0"
+            className="flex items-center overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 p-1 bg-white/6 rounded-xl border border-white/10 shrink-0 max-w-full"
           >
             {PROJECT_BUNDLES.map((bundle) => {
               const isActive = bundle.id === activeBundle.id;
@@ -133,7 +133,7 @@ export const ProjectBundleSection: React.FC<ProjectBundleSectionProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveBundleId(bundle.id)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? 'bg-[#D7150E] text-white shadow-xs'
                       : 'text-zinc-300 hover:text-white hover:bg-white/8'

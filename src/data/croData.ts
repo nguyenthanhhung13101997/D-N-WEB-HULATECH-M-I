@@ -158,3 +158,43 @@ export const CUSTOMER_TESTIMONIALS: CustomerTestimonial[] = [
     outcomeMetric: '100% nút mạng đạt chuẩn Fluke Pass',
   },
 ];
+
+export interface EnterpriseFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const ENTERPRISE_FAQS: EnterpriseFaqItem[] = [
+  {
+    id: 'faq-cocq',
+    question: 'Thiết bị mạng & cáp tại Hulatech Thịnh Phát có đầy đủ CO/CQ và hóa đơn VAT không?',
+    answer:
+      'Có. 100% thiết bị CommScope, Cisco, Maxtel, Huawei, Hikvision, Synology và Alantek đều là hàng phân phối chính hãng, cấp đầy đủ chứng nhận xuất xứ (CO), chứng nhận chất lượng (CQ) bản sao y công chứng hoặc bản gốc theo lô cùng hóa đơn GTGT điện tử ngay trong ngày.',
+  },
+  {
+    id: 'faq-discount',
+    question: 'Chính sách chiết khấu số lượng và báo giá dự án ELV được áp dụng thế nào?',
+    answer:
+      'Hệ thống tự động chiết khấu 3% cho đơn từ 3 sản phẩm, 5% cho đơn từ 5 sản phẩm và 8% cho đơn từ 10 sản phẩm trở lên; ngoài ra khách doanh nghiệp có thể nhập thêm mã HULATECH5 hoặc DUAN10. Với khối lượng dự án lớn, đội ngũ kỹ sư Hulatech gửi báo giá riêng kèm file Excel/PDF trong vòng 15 phút.',
+  },
+  {
+    id: 'faq-delivery',
+    question: 'Thời gian giao hàng tại Hà Nội và các tỉnh thành khác mất bao lâu?',
+    answer:
+      'Đơn hàng sẵn kho tại Hà Nội được giao hỏa tốc trong 2–3 giờ nội thành (miễn phí vận chuyển cho đơn từ 5.000.000 đ). Đối với khách tỉnh và khu công nghiệp, Hulatech hỗ trợ gửi chành xe trong ngày hoặc chuyển phát nhanh 1–3 ngày làm việc kèm đóng gói chống sốc.',
+  },
+  {
+    id: 'faq-cable',
+    question: 'Làm sao phân biệt dây cáp mạng đồng nguyên chất chuẩn Fluke với cáp hợp kim CCA?',
+    answer:
+      'Cáp mạng chính hãng CommScope, Norden, Alantek tại Hulatech sử dụng lõi đồng nguyên chất 23AWG/24AWG có điện trở thấp, không bị sụt áp khi cấp nguồn PoE cho camera hoặc Wi-Fi 7 và đạt chuẩn đo kiểm Fluke Pass. Bạn có thể yêu cầu xem mẫu cắt lõi hoặc chứng chỉ test trước khi xuất kho.',
+  },
+  {
+    id: 'faq-warranty',
+    question: 'Chính sách bảo hành và hỗ trợ kỹ thuật sau bán hàng của Hulatech ra sao?',
+    answer:
+      'Tất cả thiết bị được bảo hành chính hãng 12–60 tháng theo tiêu chuẩn nhà sản xuất, hỗ trợ đổi mới linh hoạt trong 7 ngày đầu nếu phát sinh lỗi phần cứng. Kỹ sư Hulatech hỗ trợ tư vấn sơ đồ đấu nối tủ Rack, quang ODF và cấu hình Switch/VLAN từ xa miễn phí.',
+  },
+];
+

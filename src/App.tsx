@@ -7,7 +7,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { CartDrawer, CheckoutView } from './components/CartDrawerAndCheckout';
 import { CatalogView } from './components/CatalogView';
+import { CategoryQuickStrip } from './components/CategoryQuickStrip';
 import { CompareBarAndModal } from './components/CompareBarAndModal';
+import { EnterpriseFaqSection } from './components/EnterpriseFaqSection';
 import { EnterpriseProofSection } from './components/EnterpriseProofSection';
 import { FloatingWidgets } from './components/FloatingWidgets';
 import { Footer } from './components/Footer';
@@ -22,6 +24,7 @@ import {
   VideoPlayerModal,
   VideosView,
 } from './components/MediaAndInfoViews';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { ProductDetailView } from './components/ProductDetailView';
 import { ProjectBundleSection } from './components/ProjectBundleSection';
 import { QuickViewModal } from './components/QuickViewModal';
@@ -37,6 +40,12 @@ import type {
   QuoteRecord,
   VideoItem,
 } from './types/store';
+import {
+  applySeoToDocument,
+  buildSeoForView,
+  parseUrlToView,
+  serializeViewToUrl,
+} from './utils/seo';
 import { calculateCartTotals, toggleCompareList } from './utils/storeLogic';
 
 const STORAGE_KEYS = {
@@ -59,7 +68,9 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export default function App() {
-  const [view, setView] = useState<AppView>({ type: 'home' });
+  const [view, setView] = useState<AppView>(() =>
+    typeof window !== 'undefined' ? parseUrlToView(window.location.search) : { type: 'home' }
+  );
   const [cart, setCart] = useState<CartItem[]>(() => readStorage(STORAGE_KEYS.cart, []));
   const [compareIds, setCompareIds] = useState<string[]>(() =>
     readStorage(STORAGE_KEYS.compare, [])
@@ -80,6 +91,7 @@ export default function App() {
   // Overlays & Modals
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quoteModalState, setQuoteModalState] = useState<{ open: boolean; product?: string }>({
     open: false,
@@ -87,6 +99,22 @@ export default function App() {
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Dynamic SEO metadata + Schema.org JSON-LD sync on every route/view change
+  useEffect(() => {
+    const seoPayload = buildSeoForView(view, window.location.origin);
+    applySeoToDocument(seoPayload);
+  }, [view]);
+
+  // Browser Back/Forward URL synchronization
+  useEffect(() => {
+    const onPopState = () => {
+      setView(parseUrlToView(window.location.search));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     try {
@@ -142,6 +170,14 @@ export default function App() {
       );
     }
     setView(nextView);
+    try {
+      const nextUrl = serializeViewToUrl(nextView);
+      if (window.location.pathname + window.location.search !== nextUrl) {
+        window.history.pushState(null, '', nextUrl);
+      }
+    } catch {
+      // ignore history errors in sandboxed frames
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -269,11 +305,25 @@ export default function App() {
       : null;
 
   return (
-    <div className={`min-h-screen flex flex-col bg-[#FAFAFA] ${compareProducts.length > 0 ? 'pb-16' : ''}`}>
+    <div
+      className={`min-h-screen flex flex-col bg-[#FAFAFA] ${
+        compareProducts.length > 0 ? 'pb-32 md:pb-16' : 'pb-16 md:pb-0'
+      }`}
+    >
+      {/* Semantic Accessibility Skip-to-Content Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#D7150E] focus:text-white focus:text-xs focus:font-bold focus:shadow-xl"
+      >
+        Chuyển nhanh tới nội dung chính
+      </a>
+
       <Header
         currentView={view}
         cartCount={cartSummary.totalQuantity}
         cartSubtotal={cartSummary.netSubtotal}
+        mobileSearchOpen={mobileSearchOpen}
+        onMobileSearchOpenChange={setMobileSearchOpen}
         onNavigate={navigateTo}
         onOpenCart={() => setCartDrawerOpen(true)}
         onOpenQuote={(defaultProduct) =>
@@ -282,7 +332,7 @@ export default function App() {
         onQuickAdd={(id) => handleAddToCart(id, 1)}
       />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {view.type === 'home' && (
           <>
             {/* 1. Modern Dark Obsidian Split Hero + Inline 15-Min Quote Engine */}
@@ -293,7 +343,10 @@ export default function App() {
               onQuickLeadSubmit={handleSaveQuote}
             />
 
-            {/* 2. Interactive 4-Column Tabbed Catalog Showcase */}
+            {/* 2. Quick-Access Architectural Category Strip (8-Col PC / Swipe Rail Mobile & Tablet) */}
+            <CategoryQuickStrip onNavigate={navigateTo} />
+
+            {/* 3. Interactive Tabbed Catalog Showcase (Horizontal Category Shelves on Mobile, 3-Col Tablet, 4-Col PC) */}
             <TabbedCatalogShowcase
               compareIds={compareIds}
               onNavigate={navigateTo}
@@ -303,7 +356,7 @@ export default function App() {
               onQuickView={(prod) => setQuickViewProduct(prod)}
             />
 
-            {/* 3. Interactive B2B Project Bundle & BOM Configurator */}
+            {/* 4. Interactive B2B Project Bundle & BOM Configurator */}
             <ProjectBundleSection
               onAddBundleToCart={handleAddBundleToCart}
               onRequestBundleQuote={(summary) =>
@@ -312,13 +365,16 @@ export default function App() {
               onSelectProduct={(id) => navigateTo({ type: 'product', productId: id })}
             />
 
-            {/* 4. Attributable Enterprise Case Studies & Testimonials */}
+            {/* 5. Attributable Enterprise Case Studies & Testimonials */}
             <EnterpriseProofSection
               onOpenCompanyProfile={() => setProfileModalOpen(true)}
               onOpenQuote={() => setQuoteModalState({ open: true })}
             />
 
-            {/* 5. Technical News, Video Reviews & Partner Brands */}
+            {/* 6. B2B Project FAQ Accordion (1:1 synced with FAQPage JSON-LD) */}
+            <EnterpriseFaqSection onOpenQuote={() => setQuoteModalState({ open: true })} />
+
+            {/* 7. Technical News, Video Reviews & Partner Brands */}
             <HomeMediaSections
               onNavigate={navigateTo}
               onPlayVideo={(vid) => setActiveVideo(vid)}
@@ -472,6 +528,19 @@ export default function App() {
         onOpenQuote={(defaultProduct) =>
           setQuoteModalState({ open: true, product: defaultProduct })
         }
+      />
+
+      {/* Mobile Native-App-Style Bottom Navigation (< md) */}
+      <MobileBottomNav
+        currentView={view}
+        cartCount={cartSummary.totalQuantity}
+        onNavigate={navigateTo}
+        onOpenSearch={() => {
+          setMobileSearchOpen(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onOpenQuote={() => setQuoteModalState({ open: true })}
+        onOpenCart={() => setCartDrawerOpen(true)}
       />
 
       {/* Subtle Action Feedback Toast */}

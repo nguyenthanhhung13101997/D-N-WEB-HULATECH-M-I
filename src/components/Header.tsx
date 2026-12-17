@@ -25,6 +25,8 @@ interface HeaderProps {
   currentView: AppView;
   cartCount: number;
   cartSubtotal: number;
+  mobileSearchOpen?: boolean;
+  onMobileSearchOpenChange?: (open: boolean) => void;
   onNavigate: (view: AppView) => void;
   onOpenCart: () => void;
   onOpenQuote: (defaultProduct?: string) => void;
@@ -43,6 +45,8 @@ export const Header: React.FC<HeaderProps> = ({
   currentView,
   cartCount,
   cartSubtotal,
+  mobileSearchOpen: controlledMobileSearch,
+  onMobileSearchOpenChange,
   onNavigate,
   onOpenCart,
   onOpenQuote,
@@ -53,9 +57,23 @@ export const Header: React.FC<HeaderProps> = ({
   const [searchFocused, setSearchFocused] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [internalMobileSearch, setInternalMobileSearch] = useState(false);
+
+  const mobileSearchOpen = controlledMobileSearch ?? internalMobileSearch;
+  const setMobileSearchOpen = (open: boolean) => {
+    setInternalMobileSearch(open);
+    onMobileSearchOpenChange?.(open);
+  };
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const megaMenuRef = useRef<HTMLDivElement>(null);
+  const mobileSearchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (mobileSearchOpen) {
+      setTimeout(() => mobileSearchInputRef.current?.focus(), 50);
+    }
+  }, [mobileSearchOpen]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -71,6 +89,7 @@ export const Header: React.FC<HeaderProps> = ({
         setSearchFocused(false);
         setMegaMenuOpen(false);
         setMobileMenuOpen(false);
+        setMobileSearchOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -104,6 +123,7 @@ export const Header: React.FC<HeaderProps> = ({
     e.preventDefault();
     const q = searchText.trim();
     setSearchFocused(false);
+    setMobileSearchOpen(false);
     if (searchScope === 'products') {
       onNavigate({
         type: 'catalog',
@@ -127,9 +147,9 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="w-full sticky top-0 z-40">
       {/* Primary Modern Single-Row Header */}
       <div className="bg-white/95 backdrop-blur-md border-b border-zinc-200/90 shadow-xs">
-        <div className="max-w-[1280px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4 lg:gap-6">
+        <div className="max-w-[1280px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-3 md:gap-4 lg:gap-5">
           {/* Zone 1: Brand + Category Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -148,14 +168,14 @@ export const Header: React.FC<HeaderProps> = ({
               <HulatechLogo compact />
             </button>
 
-            {/* Architectural Mega-Menu Trigger */}
-            <div ref={megaMenuRef} className="relative hidden lg:block ml-2">
+            {/* Architectural Mega-Menu Trigger (Visible on Tablet md+ & Desktop) */}
+            <div ref={megaMenuRef} className="relative hidden md:block ml-1 lg:ml-2">
               <button
                 type="button"
                 onClick={() => setMegaMenuOpen((prev) => !prev)}
                 aria-expanded={megaMenuOpen}
                 aria-label="Danh mục sản phẩm"
-                className={`h-9 px-3.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`h-9 px-3 lg:px-3.5 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 lg:gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   megaMenuOpen
                     ? 'bg-[#0B0F17] border-[#0B0F17] text-white'
                     : 'bg-zinc-50 border-zinc-200 text-zinc-800 hover:border-zinc-400 hover:bg-white'
@@ -185,7 +205,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Zone 2: Modern Unified Command Search + Instant Quick-Add Suggestions */}
-          <div ref={searchContainerRef} className="relative flex-1 max-w-[440px] hidden md:block">
+          <div ref={searchContainerRef} className="relative flex-1 max-w-[420px] hidden md:block">
             <form
               onSubmit={handleSearchSubmit}
               className="flex items-center h-10 bg-zinc-50 border border-zinc-200 rounded-lg focus-within:bg-white focus-within:border-[#D7150E] focus-within:ring-2 focus-within:ring-[#D7150E]/15 transition-all"
@@ -329,9 +349,12 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {/* Zone 3: Concise Clean Nav Links + Primary Cart CTA */}
-          <div className="flex items-center gap-5 shrink-0">
-            <nav aria-label="Điều hướng chính" className="hidden xl:flex items-center gap-5">
+          {/* Zone 3: Concise Clean Nav Links + Mobile Search Trigger + Primary Cart CTA */}
+          <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 xl:gap-5 shrink-0">
+            <nav
+              aria-label="Điều hướng chính"
+              className="hidden lg:flex items-center gap-3.5 xl:gap-5"
+            >
               {NAV_LINKS.map((item) => {
                 const active = isNavActive(item.view);
                 return (
@@ -339,7 +362,7 @@ export const Header: React.FC<HeaderProps> = ({
                     key={item.label}
                     type="button"
                     onClick={() => onNavigate(item.view)}
-                    className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer pb-0.5 ${
+                    className={`text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer pb-0.5 ${
                       active
                         ? 'text-[#D7150E] border-b-2 border-[#D7150E] font-semibold'
                         : 'text-zinc-600 hover:text-zinc-950'
@@ -353,9 +376,19 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               type="button"
+              onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
+              aria-label={mobileSearchOpen ? 'Đóng thanh tìm kiếm' : 'Mở tìm kiếm nhanh'}
+              aria-expanded={mobileSearchOpen}
+              className="md:hidden h-10 w-10 rounded-lg border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 flex items-center justify-center shrink-0 cursor-pointer"
+            >
+              {mobileSearchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
+            </button>
+
+            <button
+              type="button"
               onClick={onOpenCart}
               aria-label={`Giỏ hàng ${cartCount} sản phẩm`}
-              className="h-10 px-3.5 rounded-lg bg-[#D7150E] hover:bg-[#A80F0A] text-white flex items-center gap-2.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+              className="h-10 px-3 sm:px-3.5 rounded-lg bg-[#D7150E] hover:bg-[#A80F0A] text-white flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
             >
               <div className="relative">
                 <ShoppingBag className="w-4 h-4" />
@@ -371,6 +404,78 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Mobile Expandable Instant Search Panel (< md) */}
+        {mobileSearchOpen && (
+          <div className="md:hidden border-t border-zinc-200 bg-white px-4 py-3 shadow-lg">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex items-center h-10 bg-zinc-50 border border-zinc-300 rounded-lg focus-within:bg-white focus-within:border-[#D7150E] overflow-hidden"
+            >
+              <label htmlFor="mobile-instant-search" className="sr-only">
+                Tìm kiếm sản phẩm trên di động
+              </label>
+              <input
+                ref={mobileSearchInputRef}
+                id="mobile-instant-search"
+                type="search"
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                placeholder="Tìm cáp Cat6, Tủ Rack, Switch PoE..."
+                className="flex-1 min-w-0 h-full px-3 text-sm bg-transparent text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Tìm kiếm ngay"
+                className="h-full px-3.5 bg-[#D7150E] text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span>Tìm</span>
+              </button>
+            </form>
+
+            {searchText.trim().length > 0 && searchSuggestions.products.length > 0 && (
+              <div className="mt-2.5 divide-y divide-zinc-100 border border-zinc-200 rounded-xl overflow-hidden bg-white max-h-[52vh] overflow-y-auto">
+                {searchSuggestions.products.map((prod) => (
+                  <div key={prod.id} className="flex items-center gap-2.5 p-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileSearchOpen(false);
+                        onNavigate({ type: 'product', productId: prod.id });
+                      }}
+                      className="flex items-center gap-2.5 flex-1 min-w-0 text-left cursor-pointer"
+                    >
+                      <div className="w-10 h-9 bg-zinc-50 border border-zinc-100 rounded overflow-hidden shrink-0">
+                        <ProductVisual variant={prod.visual} alt={prod.name} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-semibold text-zinc-900 line-clamp-1">
+                          {prod.name}
+                        </div>
+                        <div className="text-[11px] font-bold text-[#D7150E] tabular-nums">
+                          {formatVnd(prod.price)}
+                        </div>
+                      </div>
+                    </button>
+                    {prod.price !== null && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onQuickAdd(prod.id);
+                          setMobileSearchOpen(false);
+                        }}
+                        className="px-2.5 py-1.5 rounded-md bg-zinc-100 hover:bg-[#D7150E] text-zinc-700 hover:text-white text-[11px] font-bold shrink-0 cursor-pointer"
+                      >
+                        + Giỏ
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Mobile Navigation Drawer */}

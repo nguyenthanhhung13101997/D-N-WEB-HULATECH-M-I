@@ -29,10 +29,10 @@ export const CompareBarAndModal: React.FC<CompareBarAndModalProps> = ({
 
   return (
     <>
-      {/* Sticky Bottom Compare Bar (Matches Hulatech & VTX Comparison Tray) */}
+      {/* Sticky Bottom Compare Bar (Docks above MobileBottomNav on mobile) */}
       <div
         data-testid="compare-bar"
-        className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t-2 border-[#D7150E] shadow-2xl"
+        className="fixed bottom-14 md:bottom-0 left-0 right-0 z-30 bg-white border-t-2 border-[#D7150E] shadow-2xl"
       >
         <div className="max-w-[1280px] mx-auto px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 overflow-x-auto no-scrollbar py-0.5">
