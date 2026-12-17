@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --hulatech: #d7150e;
+  --hulatech-dark: #a80f0a;
+  --hulatech-darker: #7f0a06;
+  --hulatech-tint: #fef2f2;
+  --hulatech-obsidian: #0b0f17;
+  --hulatech-obsidian-surface: #131926;
+  --hulatech-text: #0f172a;
+  --hulatech-muted: #52525b;
+  --hulatech-canvas: #fafafa;
+  --hulatech-surface: #ffffff;
+  --hulatech-border: #e4e4e7;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--hulatech-text);
+    background-color: var(--hulatech-canvas);
+  }
+
+  .font-display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--hulatech);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural technical grid for dark obsidian showcase bands */
+.hlt-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Clean hidden scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

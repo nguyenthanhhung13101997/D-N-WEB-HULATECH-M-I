@@ -1,0 +1,6 @@
+{
+  "name": "Hulatech Thịnh Phát - Nhà Phân Phối Thiết Bị Mạng & Viễn Thông",
+  "description": "Phân phối thiết bị mạng, cáp mạng, cáp quang, tủ rack, thiết bị viễn thông, CCTV và giải pháp hạ tầng điện nhẹ chính hãng đầy đủ CO/CQ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
